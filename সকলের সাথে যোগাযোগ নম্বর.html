@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> শিক্ষার্থীদের মোবাইল নম্বর </title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- সার্বজনীন স্টাইল --- */
+        :root {
+            --primary: #1a73e8;
+            --primary-dark: #0d47a1;
+            --secondary: #26a69a;
+            --secondary-dark: #00766c;
+            --accent: #ff7043;
+            --accent-dark: #e64a19;
+            --success: #28a745;
+            --success-dark: #1e7e34;
+            --light-bg: #f8f9fa;
+            --dark-bg: #2c2c2c;
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --text-muted: #6c757d;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --hover-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+            --noorani: #9c27b0;
+            --noorani-dark: #6a1b9a;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            text-align: center;
+            font-family: 'Noto Sans Bengali', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            margin: 0;
+            padding: 20px;
+            color: var(--text-dark);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: var(--primary);
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        h1:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .btn-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 25px;
+            margin: 0 auto;
+        }
+
+        .btn {
+            padding: 18px 15px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--card-shadow);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 90px;
+        }
+        
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(255, 255, 255, 0.1), transparent);
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--hover-shadow);
+        }
+
+        .btn:hover:before {
+            transform: translateY(0);
+        }
+
+        .btn-nazirah { background: linear-gradient(135deg, var(--secondary), var(--secondary-dark)); }
+        .btn-hifz { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); }
+        .btn-teacher { grid-column: 1 / -1; background: linear-gradient(135deg, var(--success), var(--success-dark)); padding: 22px; font-size: 20px; }
+        .btn-noorani { background: linear-gradient(135deg, var(--noorani), var(--noorani-dark)); }
+        .btn-resident { background: linear-gradient(135deg, #ff9800, #e65100); grid-column: span 2; }
+
+        .modal {
+            display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto;
+            background-color: rgba(0, 0, 0, 0.7); backdrop-filter: blur(8px); padding: 20px;
+            opacity: 0; transition: opacity 0.3s ease;
+        }
+        .modal.show { opacity: 1; }
+        .modal-content {
+            background-color: #ffffff; margin: 5% auto; padding: 35px; border: none; width: 95%; max-width: 1100px;
+            border-radius: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            transform: scale(0.9); opacity: 0; transition: all 0.4s ease;
+        }
+        .modal.show .modal-content { transform: scale(1); opacity: 1; }
+        .close-btn {
+            color: #aaa; float: right; font-size: 32px; font-weight: bold; cursor: pointer;
+            position: absolute; top: 20px; right: 25px; z-index: 10;
+        }
+        .close-btn:hover, .close-btn:focus { color: #000; }
+        
+        /* ### সর্বশেষ আপডেট করা নতুন হেডার ডিজাইন ### */
+        #modalClassName {
+            font-size: 1.6rem; /* ফন্ট সাইজ কমানো হয়েছে */
+            font-weight: 700;
+            color: var(--text-light); /* লেখার রঙ সাদা করা হয়েছে */
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark)); /* নতুন ব্যাকগ্রাউন্ড */
+            padding: 20px;
+            margin: -35px -35px 30px -35px; /* পপআপের সাথে মিলিয়ে বসানো হয়েছে */
+            border-radius: 20px 20px 0 0; /* উপরের কোণাগুলো গোল করা হয়েছে */
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .student-list-container {
+            max-height: 70vh; overflow-y: auto; border-radius: 15px; background-color: #f9f9f9;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.05); padding: 5px;
+        }
+        .header, .student-row {
+            display: grid;
+            grid-template-columns: 1fr 6fr 1fr 1fr;
+            gap: 10px; /* আইকনের মাঝে স্পেস তৈরির জন্য */
+            align-items: center;
+            text-align: center;
+        }
+        .header {
+             font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white;
+            padding: 18px; border-radius: 12px 12px 0 0;
+            position: sticky; top: 0; z-index: 10; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .student-row {
+            cursor: pointer; padding: 18px;
+            background-color: #ffffff; border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s ease; border-radius: 8px; margin: 8px 0;
+        }
+        .student-row:hover { background-color: #f1f8e9; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); transform: translateY(-2px); }
+        .icon {
+            font-size: 1.5rem; text-decoration: none; color: var(--primary);
+            display: flex; justify-content: center; align-items: center;
+            width: 45px; height: 45px; border-radius: 50%; background-color: rgba(26, 115, 232, 0.1);
+        }
+        .icon:hover { color: var(--primary-dark); background-color: rgba(26, 115, 232, 0.2); transform: scale(1.1); }
+        .whatsapp-icon { width: 24px; height: 24px; vertical-align: middle; }
+        .name { text-align: left; padding-left: 20px; font-weight: 600; color: var(--text-dark); font-size: 17px; }
+        .serial { font-weight: bold; color: var(--text-dark); font-size: 16px; }
+        .name-header { text-align: left; padding-left: 20px; }
+        
+        /* --- Details Popup (মূল ডিজাইনের সাথে সামঞ্জস্যপূর্ণ) --- */
+        .details-popup {
+            display: none; position: fixed; z-index: 2000; left: 0; top: 0; width: 100%; height: 100%; overflow: auto;
+            background-color: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px);
+            opacity: 0; transition: opacity 0.4s ease;
+        }
+        .details-popup.show { opacity: 1; }
+        .details-popup-content {
+            background-color: var(--dark-bg); color: var(--text-light); margin: 5% auto; padding: 30px 40px; border: 1px solid #444;
+            width: 90%; max-width: 850px; border-radius: 20px; box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+            animation: slide-down 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94); position: relative;
+        }
+        .details-popup.show .details-popup-content { transform: translateY(0); opacity: 1; }
+        @keyframes slide-down { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        .details-popup .close-btn { color: #ddd; position: absolute; top: 20px; right: 30px; font-size: 35px; }
+        .details-popup .close-btn:hover, .details-popup .close-btn:focus { color: #fff; }
+
+        /* ### নতুন স্টাইল: প্রোফাইল ছবির জন্য ### */
+        .popup-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #555;
+        }
+        .popup-profile-img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #666;
+            object-fit: cover;
+            margin-right: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .popup-profile-icon {
+            font-size: 80px;
+            color: #666;
+            margin-right: 20px;
+        }
+        .popup-student-name {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            text-align: left;
+            margin: 0;
+        }
+        .details-body {
+            max-height: 60vh;
+            overflow-y: auto;
+            padding-right: 15px;
+        }
+
+        .details-section-title {
+            font-size: 20px; font-weight: 700; margin-top: 30px; margin-bottom: 20px; padding-bottom: 12px;
+            display: flex; align-items: center; color: #4fc3f7; border-bottom: 2px solid #4fc3f7;
+        }
+        .details-section-title:first-child { margin-top: 0; }
+        .details-section-title i { margin-right: 15px; color: #4fc3f7; }
+        .details-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .detail-item {
+            display: flex; align-items: center; padding: 18px; border-radius: 12px; font-size: 16px;
+            background-color: #3b3b3b; border: 1px solid #4f4f4f; border-left: 4px solid #4fc3f7;
+        }
+        .detail-item:hover { transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); background-color: #424242; }
+        .detail-icon { font-size: 22px; margin-right: 18px; width: 30px; text-align: center; color: #4fc3f7; }
+        .detail-item strong { margin-right: 10px; color: #e0e0e0; }
+        
+        /* Scrollbar Styles */
+        ::-webkit-scrollbar { width: 10px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--primary-dark); }
+        .details-popup ::-webkit-scrollbar-track, .details-body::-webkit-scrollbar-track { background: #3b3b3b; }
+        .details-popup ::-webkit-scrollbar-thumb, .details-body::-webkit-scrollbar-thumb { background: #4fc3f7; }
+        .details-popup ::-webkit-scrollbar-thumb:hover, .details-body::-webkit-scrollbar-thumb:hover { background: #29b6f6; }
+
+        .loader { display: inline-block; width: 80px; height: 80px; margin: 40px auto; }
+        .loader:after { content: " "; display: block; width: 64px; height: 64px; margin: 8px; border-radius: 50%; border: 6px solid var(--primary); border-color: var(--primary) transparent var(--primary) transparent; animation: loader 1.2s linear infinite; }
+        @keyframes loader { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        @media (max-width: 500px) { .btn-container { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 20px; } .btn { padding: 16px 12px; font-size: 16px; min-height: 80px; } h1 { font-size: 2.1rem; } }
+        @media (max-width: 500px) {
+            .container { padding: 10px; margin: 20px auto; } .btn-container { grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 15px; } .btn { padding: 14px 10px; font-size: 15px; min-height: 70px; border-radius: 10px; } .btn-teacher { padding: 18px; font-size: 18px; } h1 { font-size: 1.8rem; margin-bottom: 30px; }
+            .header, .student-row { grid-template-columns: 1fr 4fr 1fr 1fr; font-size: 14px; padding: 14px; }
+            .modal-content { padding: 25px; margin: 10% auto; width: 95%; } 
+            .details-grid { grid-template-columns: 1fr; } .details-popup-content { padding: 25px; margin: 15% auto; }
+            .popup-header { flex-direction: column; text-align: center; } .popup-profile-img, .popup-profile-icon { margin-right: 0; margin-bottom: 15px; } .popup-student-name { font-size: 1.6rem; text-align: center; }
+            #modalClassName { margin: -25px -25px 25px -25px; border-radius: 20px 20px 0 0; }
+        }@media (max-width: 768px) {
+    /* ...অন্যান্য কোড... */
+    #modalClassName { 
+        margin: -25px -25px 25px -25px; 
+        border-radius: 20px 20px 0 0; 
+        font-size: 1.3rem; /* <-- এই লাইনটি যোগ করুন */
+    }
+}
+        @media (max-width: 480px) {
+            body { padding: 10px; } .btn-container { grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 12px; } .btn { padding: 12px 8px; font-size: 14px; min-height: 60px; } h1 { font-size: 1.6rem; }
+            .header, .student-row { grid-template-columns: 0.8fr 3fr 1fr 1fr; font-size: 13px; padding: 12px; }
+            .name, .name-header { padding-left: 10px; } .icon { width: 38px; height: 38px; font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>আল ফাতাহ ক্যাডেট মাদ্রাসা </h1>
+        <div class="btn-container">
+            <button class="btn" data-class="প্রি-প্লে">প্রি-প্লে</button>
+            <button class="btn" data-class="প্লে">প্লে</button>
+            <button class="btn" data-class="নার্সারি">নার্সারি</button>
+            <button class="btn" data-class="প্রথম শ্রেণী">প্রথম শ্রেণী</button>
+            <button class="btn" data-class="দ্বিতীয় শ্রেণী">দ্বিতীয় শ্রেণী</button>
+            <button class="btn" data-class="তৃতীয় শ্রেণী">তৃতীয় শ্রেণী</button>
+            <button class="btn" data-class="চতুর্থ শ্রেণী">চতুর্থ শ্রেণী</button>
+            <button class="btn" data-class="পঞ্চম শ্রেণী">পঞ্চম শ্রেণী</button>
+            <button class="btn" data-class="ষষ্ঠ শ্রেণী">ষষ্ঠ শ্রেণী</button>
+            <button class="btn" data-class="সপ্তম শ্রেণী">সপ্তম শ্রেণী</button>
+            <button class="btn" data-class="অষ্টম শ্রেণী">অষ্টম শ্রেণী</button>
+            <button class="btn" data-class="নবম শ্রেণী">নবম শ্রেণী</button>
+            <button class="btn" data-class="দশম শ্রেণী">দশম শ্রেণী</button>
+            <button class="btn btn-resident" data-class="আবাসিক">আবাসিক ছাত্র-ছাত্রী</button>
+            <button class="btn btn-noorani" data-class="নূরানী বিভাগ">নূরানী বিভাগ</button>
+            <button class="btn btn-nazirah" data-class="নাজেরা বিভাগ">নাজেরা বিভাগ</button>
+            <button class="btn btn-hifz" data-class="হিফজ বিভাগ">হিফজ বিভাগ</button>
+            <button class="btn btn-teacher" data-class="শিক্ষক">শিক্ষকদের তালিকা</button>
+        </div>
+    </div>
+
+    <div id="studentModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modalClassName"></h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+    
+    <div id="detailsPopupModal" class="details-popup">
+        <div class="details-popup-content">
+            <span class="close-btn" id="detailsPopupCloseBtn">&times;</span>
+            <div id="detailsPopupBody"></div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script>
+        const firebaseConfig = {
+            apiKey: "AIzaSyAhrAlpME1n61fnA9y1Tmui4AUcmyi4oTY",
+            authDomain: "sekendpoject-82176.firebaseapp.com",
+            databaseURL: "https://sekendpoject-82176-default-rtdb.firebaseio.com",
+            projectId: "sekendpoject-82176",
+        };
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+
+        const studentModal = document.getElementById("studentModal");
+        const modalClassName = document.getElementById("modalClassName");
+        const modalBody = document.getElementById("modalBody");
+        const mainCloseBtn = studentModal.querySelector(".close-btn");
+        
+        const detailsPopup = document.getElementById("detailsPopupModal");
+        const detailsPopupBody = document.getElementById("detailsPopupBody");
+        const detailsPopupCloseBtn = document.getElementById("detailsPopupCloseBtn");
+
+        document.querySelector('.btn-container').addEventListener('click', (event) => {
+            const button = event.target.closest('.btn');
+            if (!button) return;
+            const className = button.getAttribute('data-class');
+            if (!className) return;
+
+            if (className === 'শিক্ষক') showTeacherInfo();
+            else if (className === 'আবাসিক') showResidentialStudentList();
+            else showStudentList(className);
+        });
+
+        function openModalWithTitle(title) {
+            modalClassName.textContent = title;
+            modalBody.innerHTML = `<div class="loader"></div><p style="text-align:center; font-size: 18px;">লোড হচ্ছে...</p>`;
+            studentModal.style.display = "block";
+            setTimeout(() => studentModal.classList.add('show'), 10);
+        }
+
+        function showTeacherInfo() {
+            openModalWithTitle("শিক্ষকদের তালিকা");
+            modalBody.innerHTML = `<p style="text-align:center; font-size: 18px; color: #555;">এই ফিচারটি শীঘ্রই যোগ করা হবে।</p>`;
+        }
+        
+        function showStudentList(className) {
+            openModalWithTitle(className);
+
+            const studentsCacheKey = `students_${className}`;
+            const admissionsCacheKey = 'admissionApplicationsData';
+            const mobileCacheKey = 'mobileData';
+
+            const cachedStudents = JSON.parse(localStorage.getItem(studentsCacheKey));
+            const cachedAdmissions = JSON.parse(localStorage.getItem(admissionsCacheKey));
+            const cachedMobileData = JSON.parse(localStorage.getItem(mobileCacheKey));
+
+            if (cachedStudents) {
+                const cachedAdmissionsMap = {};
+                if (cachedAdmissions) {
+                    for (const key in cachedAdmissions) {
+                        cachedAdmissionsMap[cachedAdmissions[key].formNumber] = cachedAdmissions[key];
+                    }
+                }
+                renderStudentList(cachedStudents, cachedAdmissionsMap, cachedMobileData, false, className);
+                modalBody.innerHTML += `<p style="text-align:center; font-size: 14px; color: #888;">(ক্যাশ থেকে লোড হয়েছে। আপডেট চেক হচ্ছে...)</p>`;
+            }
+
+            const studentsRef = database.ref('studentsByClass/' + className);
+            const admissionsRef = database.ref('admissionApplications'); 
+            const mobileDataRef = database.ref('mobileData');
+
+            Promise.all([
+                studentsRef.once('value').then(snapshot => snapshot.val() || []),
+                admissionsRef.once('value').then(snapshot => snapshot.val() || {}),
+                mobileDataRef.once('value').then(snapshot => snapshot.val() || {})
+            ]).then(([freshStudents, freshAdmissions, freshMobileData]) => {
+                const isDataChanged = JSON.stringify(freshStudents) !== JSON.stringify(cachedStudents) ||
+                                      JSON.stringify(freshAdmissions) !== JSON.stringify(cachedAdmissions) ||
+                                      JSON.stringify(freshMobileData) !== JSON.stringify(cachedMobileData);
+
+                if (isDataChanged || !cachedStudents) {
+                    const freshAdmissionsMap = {};
+                    for (const key in freshAdmissions) {
+                        freshAdmissionsMap[freshAdmissions[key].formNumber] = freshAdmissions[key];
+                    }
+                    renderStudentList(freshStudents, freshAdmissionsMap, freshMobileData, false, className);
+                    localStorage.setItem(studentsCacheKey, JSON.stringify(freshStudents));
+                    localStorage.setItem(admissionsCacheKey, JSON.stringify(freshAdmissions));
+                    localStorage.setItem(mobileCacheKey, JSON.stringify(freshMobileData));
+                    if (cachedStudents && isDataChanged) {
+                        modalBody.innerHTML += `<p style="text-align:center; font-size: 14px; color: #4caf50;">(তালিকা আপডেট হয়েছে!)</p>`;
+                    }
+                }
+            }).catch(error => {
+                console.error("Data fetching error:", error);
+                if (!cachedStudents) modalBody.innerHTML = `<p style="text-align:center; color:red;">তথ্য আনতে সমস্যা হয়েছে।</p>`;
+            });
+        }
+        
+        function showResidentialStudentList() {
+            openModalWithTitle("আবাসিক শিক্ষার্থী");
+            const cacheKey = 'residentialStudentsData';
+            const cachedData = JSON.parse(localStorage.getItem(cacheKey));
+
+            if (cachedData) {
+                const students = cachedData.map(student => ({ name: student.studentName, serial: student.formNumber, details: student }));
+                renderStudentList(students, {}, {}, true, "আবাসিক");
+                modalBody.innerHTML += `<p style="text-align:center; font-size: 14px; color: #888;">(ক্যাশ থেকে লোড হয়েছে। আপডেট চেক হচ্ছে...)</p>`;
+            }
+            
+            database.ref('admissionApplications').orderByChild('studentType').equalTo('resident').once('value').then(snapshot => {
+                const allAdmissions = snapshot.val() || {};
+                const freshData = Object.values(allAdmissions);
+                
+                if (JSON.stringify(freshData) !== JSON.stringify(cachedData) || !cachedData) {
+                    localStorage.setItem(cacheKey, JSON.stringify(freshData));
+                    const students = freshData.map(student => ({ name: student.studentName, serial: student.formNumber, details: student }));
+                    renderStudentList(students, {}, {}, true, "আবাসিক");
+                    if(cachedData) modalBody.innerHTML += `<p style="text-align:center; font-size: 14px; color: #4caf50;">(তালিকা আপডেট হয়েছে!)</p>`;
+                }
+            }).catch(error => {
+                console.error("Error fetching residential students:", error);
+                if (!cachedData) modalBody.innerHTML = `<p style="text-align:center; color:red;">আবাসিক ছাত্রদের তথ্য আনতে সমস্যা হয়েছে।</p>`;
+            });
+        }
+        
+        function renderStudentList(students, admissionsMap, mobileData, isResidential = false, className = '') {
+            const studentCount = students.length;
+            modalClassName.textContent = isResidential ? `আবাসিকে মোট শিক্ষার্থী ${studentCount} জন।` : `${className} শ্রেণিতে মোট শিক্ষার্থী ${studentCount} জন।`;
+
+            if (!students || students.length === 0) {
+                modalBody.innerHTML = `<p style="text-align:center;">এই বিভাগে কোনো শিক্ষার্থী পাওয়া যায়নি।</p>`; return;
+            }
+
+            let studentListHTML = `
+                <div class="student-list-container">
+                    <div class="header">
+                        <div>কোড নং</div><div class="name-header">শিক্ষার্থীর নাম</div><div>ফোন</div><div>WhatsApp</div>
+                    </div>
+                    <div class="student-rows-wrapper">`;
+            
+            students.sort((a, b) => (a.serial || 0) - (b.serial || 0)).forEach(student => {
+                let details;
+                if (isResidential) {
+                    details = student.details;
+                } else {
+                    details = admissionsMap[student.serial];
+                    if (!details) {
+                        if (student.mother || student.currentAddress) {
+                            details = { ...student, fatherName: student.father, motherName: student.mother, fatherMobile: student.fatherMobile || (mobileData && mobileData[student.serial]) || 'N/A' };
+                        } else {
+                            details = { isPartial: true, fatherName: student.father || 'N/A', fatherMobile: (mobileData && mobileData[student.serial]) || 'N/A' };
+                        }
+                    }
+                }
+                
+                details.name = student.name;
+                details.serial = student.serial;
+                
+                const mobile = details.fatherMobile || 'N/A';
+                const whatsappLink = (mobile !== 'N/A' && mobile) ? `https://wa.me/+88${mobile.replace(/[^0-9]/g, '')}` : '#';
+                const detailsString = JSON.stringify(details).replace(/'/g, "&apos;");
+
+                studentListHTML += `
+                    <div class="student-row" data-details='${detailsString}'>
+                        <div class="serial">${student.serial}</div>
+                        <div class="name">${student.name}</div>
+                        <a href="${(mobile !== 'N/A' && mobile) ? 'tel:' + mobile : '#'}" class="icon"><i class="fas fa-phone"></i></a>
+                        <a href="${whatsappLink}" target="_blank" class="icon">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp" class="whatsapp-icon">
+                        </a>
+                    </div>`;
+            });
+            studentListHTML += `</div></div>`;
+            modalBody.innerHTML = studentListHTML;
+        }
+
+        function generateDetailsHTML(details) {
+            if (!details || Object.keys(details).length === 0) {
+                return `<p>এই শিক্ষার্থীর বিস্তারিত তথ্য পাওয়া যায়নি।</p>`;
+            }
+
+            let photoHTML = details.studentPhoto 
+                ? `<img src="${details.studentPhoto}" alt="${details.name} এর ছবি" class="popup-profile-img">`
+                : `<i class="fas fa-user-circle popup-profile-icon"></i>`; 
+
+            const headerHTML = `
+                <div class="popup-header">
+                    ${photoHTML}
+                    <h2 class="popup-student-name">${details.name || 'শিক্ষার্থীর বিবরণ'}</h2>
+                </div>`;
+            
+            let detailsContentHTML;
+            if (details.isPartial) {
+                detailsContentHTML = `
+                    <div class="details-section-title"><i class="fas fa-users"></i>অভিভাবকের তথ্য</div>
+                    <div class="details-grid">
+                        <div class="detail-item"><i class="fas fa-user-tie detail-icon"></i><div><strong>পিতার নাম:</strong> ${details.fatherName || 'N/A'}</div></div>
+                        <div class="detail-item"><i class="fas fa-phone-alt detail-icon"></i><div><strong>পিতার মোবাইল:</strong> ${details.fatherMobile || 'N/A'}</div></div>
+                    </div>`;
+            } else {
+                const currentAddr = details.currentAddress || {};
+                const permanentAddr = details.permanentAddress || {};
+                const studentTypeDisplay = details.studentType ? (details.studentType === 'resident' ? 'আবাসিক' : 'অনাবাসিক') : 'N/A';
+                detailsContentHTML = `
+                    <div class="details-section-title"><i class="fas fa-user-circle"></i>ব্যক্তিগত তথ্য</div>
+                    <div class="details-grid">
+                        <div class="detail-item"><i class="fas fa-user-tie detail-icon"></i><div><strong>পিতার নাম:</strong> ${details.fatherName || 'N/A'}</div></div>
+                        <div class="detail-item"><i class="fas fa-female detail-icon"></i><div><strong>মাতার নাম:</strong> ${details.motherName || 'N/A'}</div></div>
+                        <div class="detail-item"><i class="fas fa-calendar-alt detail-icon"></i><div><strong>জন্ম তারিখ:</strong> ${details.dob || 'N/A'}</div></div>
+                        <div class="detail-item"><i class="fas fa-flag detail-icon"></i><div><strong>জাতীয়তা:</strong> ${details.nationality || 'N/A'}</div></div>
+                    </div>
+                    <div class="details-section-title"><i class="fas fa-map-marker-alt"></i>ঠিকানা</div>
+                    <div class="details-grid">
+                        <div class="detail-item"><i class="fas fa-home detail-icon"></i><div><strong>বর্তমান ঠিকানা:</strong> ${currentAddr.village || 'N/A'}, ${currentAddr.postOffice || ''}, ${currentAddr.upazila || ''}</div></div>
+                        <div class="detail-item"><i class="fas fa-map-pin detail-icon"></i><div><strong>স্থায়ী ঠিকানা:</strong> ${permanentAddr.village || 'N/A'}, ${permanentAddr.postOffice || ''}, ${permanentAddr.upazila || ''}</div></div>
+                    </div>
+                    <div class="details-section-title"><i class="fas fa-graduation-cap"></i>একাডেমিক তথ্য</div>
+                    <div class="details-grid">
+                         <div class="detail-item"><i class="fas fa-hashtag detail-icon"></i><div><strong>কোড নং:</strong> ${details.serial || 'N/A'}</div></div>
+                        <div class="detail-item"><i class="fas fa-bed detail-icon"></i><div><strong>শিক্ষার্থীর ধরণ:</strong> ${studentTypeDisplay}</div></div>
+                        <div class="detail-item"><i class="fas fa-dollar-sign detail-icon"></i><div><strong>মাসিক বেতন:</strong> ${details.monthlyFee || 'N/A'}</div></div>
+                    </div>
+                    <div class="details-section-title"><i class="fas fa-users"></i>অভিভাবকের তথ্য</div>
+                    <div class="details-grid">
+                        <div class="detail-item"><i class="fas fa-briefcase detail-icon"></i><div><strong>পিতার পেশা:</strong> ${details.fatherOccupation || 'N/A'}</div></div>
+                        <div class="detail-item"><i class="fas fa-phone-alt detail-icon"></i><div><strong>পিতার মোবাইল:</strong> ${details.fatherMobile || 'N/A'}</div></div>
+                        <div class="detail-item"><i class="fas fa-briefcase detail-icon"></i><div><strong>মাতার পেশা:</strong> ${details.motherOccupation || 'N/A'}</div></div>
+                        <div class="detail-item"><i class="fas fa-mobile-alt detail-icon"></i><div><strong>মাতার মোবাইল:</strong> ${details.motherMobile || 'N/A'}</div></div>
+                    </div>`;
+            }
+
+            return `${headerHTML}<div class="details-body">${detailsContentHTML}</div>`;
+        }
+
+        modalBody.addEventListener('click', function(e) {
+            const row = e.target.closest('.student-row');
+            if (row && row.dataset.details) {
+                try {
+                    const detailsData = JSON.parse(row.dataset.details);
+                    detailsPopupBody.innerHTML = generateDetailsHTML(detailsData);
+                    detailsPopup.style.display = 'block';
+                    setTimeout(() => detailsPopup.classList.add('show'), 10);
+                    e.stopPropagation();
+                } catch (err) {
+                    console.error("Could not parse details JSON:", err);
+                    detailsPopupBody.innerHTML = `<p>বিস্তারিত তথ্য দেখাতে সমস্যা হচ্ছে।</p>`;
+                }
+            }
+        });
+        
+        function closeAllModals() {
+            studentModal.classList.remove('show');
+            detailsPopup.classList.remove('show');
+            setTimeout(() => {
+                studentModal.style.display = "none";
+                detailsPopup.style.display = "none";
+            }, 300);
+        }
+
+        mainCloseBtn.onclick = (e) => { e.stopPropagation(); closeAllModals(); };
+        detailsPopupCloseBtn.onclick = (e) => {
+            e.stopPropagation();
+            detailsPopup.classList.remove('show');
+            setTimeout(() => { detailsPopup.style.display = "none"; }, 300);
+        };
+        window.onclick = (event) => {
+            if (event.target == studentModal) closeAllModals();
+            if (event.target == detailsPopup) {
+                detailsPopup.classList.remove('show');
+                setTimeout(() => { detailsPopup.style.display = "none"; }, 300);
+            }
+        };
+    </script>
+</body>
+</html>

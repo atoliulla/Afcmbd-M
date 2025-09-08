@@ -1,0 +1,1960 @@
+
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ছাত্রদের লেনদেন </title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #2e7d32; /* গাঢ় সবুজ */
+            --primary-dark: #1b5e20;
+            --primary-light: #4caf50;
+            --accent-color: #1976d2; /* নীল */
+            --accent-dark: #0d47a1;
+            --warning-color: #f57c00; /* কমলা */
+            --background-light: #e8f5e9;
+            --background-dark: #dcedc8;
+            --card-background: #ffffff;
+            --text-color: #333333;
+            --border-color: #e0e0e0;
+            --shadow-color: rgba(0, 0, 0, 0.1);
+            --danger-color: #d32f2f;
+            --danger-light: #f44336;
+        }
+        body {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            background: linear-gradient(to bottom, var(--background-light), var(--background-dark));
+            text-align: center;
+            margin: 0;
+            padding: 20px;
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: var(--card-background);
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px var(--shadow-color);
+            transition: all 0.3s ease-in-out;
+        }
+        .container:hover {
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+        .app-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--border-color);
+            position: relative;
+        }
+        .app-header .logo {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 15px;
+            object-fit: cover;
+            object-position: 75% 30%;
+            box-shadow: 0 2px 8px var(--shadow-color);
+        }
+        .app-header h2 {
+            margin: 0;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 28px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+        .logout-btn {
+            position: absolute;
+            top: 0;
+            right: 0;
+            font-size: 20px;
+            color: var(--danger-light);
+            cursor: pointer;
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+        .logout-btn:hover {
+            color: var(--danger-color);
+            transform: scale(1.1);
+        }
+        .form-row {
+            margin-bottom: 20px;
+            position: relative;
+        }
+        .form-row label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--primary-dark);
+            text-align: left;
+            font-size: 15px;
+        }
+        .exam-payment .form-row label {
+            color: var(--accent-color);
+        }
+        
+        /* --- নতুন ইনপুট বক্স ডিজাইন --- */
+        .form-row select, .form-row input, .custom-select-trigger {
+            width: 100%;
+            padding: 14px;
+            border-radius: 8px; /* সামান্য কম রাউন্ডেড */
+            border: 1px solid var(--border-color);
+            font-size: 16px;
+            background-color: #f8f9fa; /* হালকা, পরিষ্কার ব্যাকগ্রাউন্ড */
+            box-shadow: none; /* ইনসেট শ্যাডো অপসারণ */
+            transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s; /* দ্রুত ট্রানজিশন */
+            box-sizing: border-box;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .custom-select-trigger {
+            cursor: pointer;
+            text-align: left;
+            display: flex;
+            align-items: center;
+        }
+        
+        /* --- ফোকাস করলে ইনপুট বক্সের ডিজাইন --- */
+        .form-row select:focus, .form-row input:focus, .custom-select-trigger:focus {
+            border-color: var(--primary-color);
+            background-color: #ffffff; /* ফোকাস করলে ব্যাকগ্রাউন্ড পরিবর্তন */
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15); /* আধুনিক ফোকাস রিং */
+            outline: none;
+            transform: none; /* স্থিতিশীলতার জন্য translateY অপসারণ */
+        }
+        .exam-payment.active .form-row select:focus, 
+        .exam-payment.active .form-row input:focus {
+             border-color: var(--accent-color);
+             box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.15);
+        }
+
+        .amount-row {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+        .amount-row select, .amount-row input {
+            height: 50px;
+        }
+        .amount-row > div {
+            flex: 1;
+        }
+        .amount-container {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, margin-top 0.5s ease-out, padding 0.5s ease-out;
+            margin-top: 0;
+            padding: 0 15px;
+            background: #fafafa;
+            border-radius: 12px;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .payment-section {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            background-color: #fdfdfd;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .payment-section::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background-color: var(--border-color);
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .payment-section.active {
+            border-color: var(--primary-color);
+            box-shadow: 0 4px 15px rgba(46, 125, 50, 0.1);
+        }
+        .payment-section.active::before {
+            width: 10px;
+            background-color: var(--primary-color);
+        }
+        .payment-section.exam-payment.active {
+            border-color: var(--accent-color);
+            box-shadow: 0 4px 15px rgba(25, 118, 210, 0.1);
+        }
+        .payment-section.exam-payment.active::before {
+            background-color: var(--accent-color);
+        }
+        .payment-section .form-row {
+            margin-bottom: 0;
+        }
+        .payment-section.active .amount-container {
+            max-height: 300px;
+            margin-top: 20px;
+            padding: 15px;
+        }
+        
+        /* --- নতুন বাটন ডিজাইন --- */
+        .submit-btn, .details-btn, .copy-btn, .preview-btn, .close-btn, .share-btn, .promotion-btn {
+            background: linear-gradient(135deg, var(--primary-light), var(--primary-color));
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            cursor: pointer;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: background 0.2s, transform 0.2s, box-shadow 0.2s; /* দ্রুত ট্রানজিশন */
+            margin: 15px auto 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+        .submit-btn:hover, .details-btn:hover, .copy-btn:hover, .preview-btn:hover, .close-btn:hover, .share-btn:hover, .promotion-btn:hover {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+            transform: translateY(-3px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+        }
+        .submit-btn:active, .details-btn:active, .copy-btn:active, .preview-btn:active, .close-btn:active, .share-btn:active, .promotion-btn:active {
+            transform: translateY(1px) scale(0.98); /* ক্লিক করলে দেবে যাওয়ার ইফেক্ট */
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+        
+        .section {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid var(--border-color);
+            animation: fadeIn 0.8s ease-in-out;
+            text-align: left;
+        }
+        .section h3 {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent-dark);
+            margin-bottom: 15px;
+            position: relative;
+            padding-bottom: 5px;
+            display: flex;
+            align-items: center;
+        }
+        .section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+            border-radius: 2px;
+        }
+        .section h3 i {
+            margin-right: 10px;
+            color: var(--accent-color);
+            font-size: 20px;
+        }
+        #monthlyReportTitle {
+            color: var(--primary-dark);
+        }
+        #monthlyReportTitle i {
+            color: var(--primary-color);
+        }
+        #monthlyReportTitle::after {
+            background-color: var(--primary-color);
+        }
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            font-size: 14px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .report-table th, .report-table td {
+            border: 1px solid #eee;
+            padding: 12px;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .report-table th {
+            background: linear-gradient(45deg, var(--accent-color), var(--accent-dark));
+            color: white;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .report-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        .report-table tr:hover {
+            background: #f0f0f0;
+            transition: background 0.2s ease;
+        }
+        
+        .filter-group {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap; 
+            gap: 10px; 
+            margin-bottom: 20px;
+            align-items: center;
+        }
+        .filter-item {
+            flex-grow: 1;
+            flex-basis: 150px; 
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .filter-item label {
+            margin: 0;
+            flex-shrink: 0;
+            font-weight: 600;
+            color: var(--primary-dark);
+            font-size: 14px;
+        }
+        .filter-item select, .filter-item input {
+            width: 100%;
+            padding: 8px 12px; 
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 14px; 
+            box-shadow: none;
+            background-color: #f8f9fa;
+            box-sizing: border-box;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+        }
+        .filter-item select {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23343a40' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 0.5rem center;
+            background-size: 16px 12px;
+            padding-right: 30px;
+        }
+        .filter-item select:focus, .filter-item input:focus {
+            border-color: var(--primary-color);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+            outline: none;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .button-group .preview-btn, .button-group .copy-btn {
+            flex: 1; 
+            margin: 0; 
+            padding: 10px 15px;
+            font-size: 15px;
+        }
+        
+        .history-box {
+            background: #fafafa;
+            padding: 15px;
+            border-radius: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            text-align: left;
+            font-size: 15px;
+            border: 1px solid #f0f0f0;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.03);
+        }
+        .history-entry {
+            padding: 12px 0;
+            border-bottom: 1px dashed var(--border-color);
+            transition: background 0.2s;
+            color: #000;
+            position: relative;
+        }
+        .history-entry:last-child {
+            border-bottom: none;
+        }
+        .history-entry:hover {
+            background: #e3f2fd;
+        }
+        .history-entry strong { color: var(--accent-dark); }
+        .history-entry .time { color: #6c757d; font-size: 12px; margin-top: 5px; display: block; }
+        .history-entry .note { color: #495057; font-style: italic; font-size: 14px; }
+        .history-entry.month { color: var(--primary-dark); }
+        .history-entry.exam { color: var(--accent-dark); }
+        .history-entry.both { color: #ff8c00; font-weight: bold; }
+        .total-collection-title, .non-paid-title, .paid-title, .exam-collection-info, .non-paid-exam-info {
+            font-size: 16px;
+            font-weight: 700;
+            text-align: center;
+            margin: 15px 0;
+            position: relative;
+        }
+        .non-paid-title, .non-paid-exam-info { color: var(--danger-color); }
+        .paid-title, .exam-collection-info, .total-collection-title { color: var(--primary-dark); }
+        .clickable-span {
+            cursor: pointer;
+            text-decoration: underline;
+            color: var(--accent-color);
+            transition: color 0.2s;
+        }
+        .clickable-span:hover {
+            color: var(--accent-dark);
+        }
+        .phone-icon {
+            font-size: 18px;
+            text-decoration: none;
+            color: var(--accent-color);
+            transition: color 0.3s, transform 0.3s;
+            display: inline-block;
+        }
+        .phone-icon:hover {
+            color: var(--accent-dark);
+            transform: rotate(20deg);
+        }
+        .outstanding-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 15px;
+            text-align: left;
+            font-size: 14px;
+            border: 1px solid #ffeeba;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.03);
+        }
+        .outstanding-box .month { color: var(--primary-dark); font-weight: bold; }
+        .outstanding-box .exam { color: var(--accent-dark); font-weight: bold; }
+        .editable-father {
+            cursor: pointer;
+            text-decoration: underline;
+            color: var(--accent-color);
+        }
+        .non-paid-details-table, .paid-details-table, .non-paid-exam-details-table {
+            display: none;
+        }
+        .non-paid-details-table.active, .paid-details-table.active, .non-paid-exam-details-table.active {
+            display: table;
+        }
+        .report-preview {
+            margin-top: 15px;
+            width: 100%;
+            font-size: 14px;
+            border-radius: 8px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            background-color: #f8f8f8;
+            white-space: pre-wrap;
+            text-align: left;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.05);
+            resize: vertical;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            padding: 20px;
+            box-sizing: border-box;
+            backdrop-filter: blur(5px);
+            animation: modalFadeIn 0.3s ease-out;
+        }
+        .modal-content {
+            background: var(--card-background);
+            padding: 30px;
+            border-radius: 16px;
+            max-width: 650px;
+            width: 95%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+            animation: slideIn 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55); /* দ্রুত অ্যানিমেশন */
+        }
+        .modal-content h3 {
+            margin-top: 0;
+            color: var(--primary-dark);
+            text-align: center;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+        .error-message {
+            color: white;
+            background-color: var(--danger-light);
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+            display: none;
+            font-weight: 600;
+        }
+
+        .custom-dropdown {
+            position: relative;
+        }
+        .custom-dropdown-list {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background-color: #ffffff;
+            border: 1px solid var(--border-color);
+            border-top: none;
+            border-radius: 0 0 12px 12px;
+            max-height: 400px;
+            overflow-y: auto;
+            z-index: 99;
+            box-shadow: 0 8px 16px var(--shadow-color);
+            display: none;
+        }
+        .custom-dropdown-list.active {
+            display: block;
+        }
+        .custom-dropdown-item {
+            padding: 12px 15px;
+            cursor: pointer;
+            text-align: left;
+            color: var(--text-color);
+            border-bottom: 1px solid var(--border-color);
+            transition: background-color 0.2s ease;
+        }
+        .custom-dropdown-item:last-child {
+            border-bottom: none;
+        }
+        .custom-dropdown-item:hover {
+            background-color: var(--background-light);
+        }
+        .add-student-btn {
+            background-color: var(--primary-color) !important;
+            color: #ffffff !important;
+            font-weight: bold;
+            text-align: center !important;
+        }
+        .add-student-btn:hover {
+            background-color: var(--primary-dark) !important;
+        }
+
+        /* --- নতুন দ্রুত অ্যালার্ট ডিজাইন --- */
+        .alert-modal-content {
+            text-align: center;
+            padding: 30px;
+            border-top: 8px solid var(--border-color);
+            animation: zoomIn 0.2s ease-out; /* দ্রুত জুম অ্যানিমেশন */
+            max-width: 450px;
+            background: var(--card-background);
+            border-radius: 16px;
+        }
+        .alert-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+        .alert-modal-content h3 {
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+        .alert-modal-content p {
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            color: #555;
+        }
+        .alert-modal-content.alert-success { border-top-color: var(--primary-color); }
+        .alert-modal-content.alert-success .alert-icon, .alert-modal-content.alert-success h3 { color: var(--primary-color); }
+        .alert-modal-content.alert-success .close-btn { background: linear-gradient(135deg, var(--primary-light), var(--primary-color)); }
+        .alert-modal-content.alert-success .close-btn:hover { background: linear-gradient(135deg, var(--primary-color), var(--primary-dark)); }
+        .alert-modal-content.alert-error { border-top-color: var(--danger-color); }
+        .alert-modal-content.alert-error .alert-icon, .alert-modal-content.alert-error h3 { color: var(--danger-color); }
+        .alert-modal-content.alert-error .close-btn { background: linear-gradient(135deg, var(--danger-light), var(--danger-color)); }
+        .alert-modal-content.alert-error .close-btn:hover { background: linear-gradient(135deg, var(--danger-color), #a50d0d); }
+        
+        /* --- নতুন রশিদ CSS --- */
+        .receipt-modal-content {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            background: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            color: #000;
+            margin: auto;
+        }
+        .receipt-body {
+            border: double 4px #003366;
+            padding: 20px;
+            background: white;
+        }
+        .receipt-success-message {
+            background-color: #dff0d8;
+            color: #3c763d;
+            border: 1px solid #d6e9c6;
+            padding: 10px;
+            border-radius: 4px;
+            text-align: center;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+        .receipt-modal-content .header { text-align: center; margin-bottom: 10px; }
+        .receipt-modal-content .bismillah { font-size: 11px; font-weight: 500; color: #003366; }
+        .receipt-modal-content .madrasa-name { font-size: 20px; font-weight: 700; color: #003366; margin: 5px 0; }
+        .receipt-modal-content .address { font-size: 11px; margin-top: 5px; color: #003366; white-space: nowrap; }
+        .receipt-modal-content .divider { border-bottom: 1px solid #000; margin: 10px 0; }
+        .receipt-modal-content .receipt-title { text-align: center; font-size: 15px; font-weight: 700; color: #003366; border: 1px solid #003366; padding: 4px 10px; margin: 15px auto; width: fit-content; background-color: #e0e0ff; border-radius: 4px; }
+        .receipt-modal-content .info-section { display: flex; flex-direction: column; gap: 7px; margin-bottom: 15px; font-size: 12px; color: #003366; text-align: left; }
+        .receipt-modal-content .info-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 15px; }
+        .receipt-modal-content .info-field { display: flex; align-items: baseline; flex-grow: 1; }
+        .receipt-modal-content .info-field.full-width { width: 100%; }
+        .receipt-modal-content .info-field label { white-space: nowrap; margin-right: 4px; font-weight: 500; }
+        .receipt-modal-content .info-field .line { width: 100%; border-bottom: 1px dotted #003366; font-weight: 400; padding: 0 4px; color: #003366; min-height: 1.1em; }
+        .receipt-modal-content .fee-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 11px; color: #003366; }
+        .receipt-modal-content .fee-table th, .receipt-modal-content .fee-table td { border: 1px solid #003366; padding: 6px 4px; }
+        .receipt-modal-content .fee-table th { background-color: #f0f0f8; text-align: center; font-weight: 600; }
+        .receipt-modal-content .fee-table .col-no { width: 5%; text-align: center; }
+        .receipt-modal-content .fee-table .col-desc { width: 70%; text-align: left; }
+        .receipt-modal-content .fee-table .col-amount { width: 25%; text-align: right; font-weight: 600; }
+        .receipt-modal-content .footer-summary { display: flex; align-items: stretch; border: 1px solid #003366; border-top: none; font-size: 12px; color: #003366; }
+        .receipt-modal-content .amount-in-words { font-weight: 500; flex-grow: 1; text-align: left; padding: 6px 4px; }
+        .receipt-modal-content .total-section {
+            font-weight: 700;
+            font-size: 12px;
+            text-align: right;
+            white-space: nowrap;
+            width: 25%;
+            padding: 6px 4px;
+            border-left: 1px solid #003366;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .receipt-modal-content .signatures { display: flex; justify-content: space-between; margin-top: 20px; font-size: 12px; color: #003366; }
+        .receipt-modal-content .signature-box { text-align: center; width: 150px; font-weight: 500; }
+        .receipt-modal-content .signature-line { border-top: 1px solid #003366; padding-top: 4px; }
+        .receipt-controls {
+            text-align: center;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .receipt-controls button {
+            padding: 8px 15px;
+            font-size: 14px;
+            font-weight: 500;
+            margin: 0;
+            flex-grow: 1;
+            max-width: 160px;
+        }
+        .whatsapp-btn { 
+            background: linear-gradient(135deg, #25D366, #128C7E) !important;
+        }
+        .whatsapp-btn:hover { 
+            background: linear-gradient(135deg, #128C7E, #075E54) !important;
+        }
+        .share-btn { background: linear-gradient(135deg, #2196f3, #1976d2); }
+        .share-btn:hover { background: linear-gradient(135deg, #1976d2, #1565c0); }
+        .close-btn { background: linear-gradient(135deg, #f44336, #d32f2f); }
+        .close-btn:hover { background: linear-gradient(135deg, #d32f2f, #c62828); }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-wrapper .input-icon {
+            position: absolute;
+            left: 18px;
+            font-size: 16px;
+            color: var(--primary-color);
+            pointer-events: none; 
+        }
+        .form-row select, .form-row input, .custom-select-trigger {
+            padding-left: 45px !important;
+        }
+        .filter-group .input-wrapper .input-icon {
+            font-size: 14px;
+            left: 15px;
+        }
+        
+        .function-box {
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 1px solid var(--border-color);
+        }
+        .function-box .section {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+        .box-history { background-color: #fffde7; }
+        .box-monthly { background-color: #e8f5e9; }
+        .box-exam { background-color: #e3f2fd; }
+        .box-share { background-color: #f3e5f5; }
+        
+        .close-details-fixed {
+            position: fixed;
+            top: 50%;
+            right: 5px;
+            transform: translateY(-50%);
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            background-color: rgba(211, 47, 47, 0.9);
+            color: white;
+            padding: 15px 8px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 8px 0 0 8px;
+            cursor: pointer;
+            z-index: 100;
+            display: none;
+            box-shadow: -2px 2px 8px rgba(0,0,0,0.2);
+            transition: background-color 0.3s;
+        }
+        .close-details-fixed:hover {
+            background-color: #c62828;
+        }
+        
+        /* --- Backdate Payment CSS --- */
+        #backdateContainer {
+            display: none;
+            background-color: #fff9c4;
+            border: 1px solid #fbc02d;
+            border-radius: 8px;
+            padding: 10px;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            animation: fadeIn 0.5s;
+        }
+        #backdateContainer label {
+            font-weight: bold;
+            color: #f57f17;
+            margin-right: 10px;
+        }
+        #backdateContainer select {
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid #f9a825;
+        }
+
+        /* --- Promotion Modal CSS --- */
+        #promotionStudentTable { font-size: 14px; }
+        #promotionStudentTable td { padding: 8px; }
+        #promotionStudentTable select { 
+            width: 100%;
+            padding: 6px; 
+            border-radius: 6px; 
+            border: 1px solid var(--border-color);
+            font-size: 13px;
+        }
+        #promotionSummary {
+            text-align: left;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            margin-top: 20px;
+        }
+        #promotionSummary p {
+            margin: 8px 0;
+            font-size: 15px;
+        }
+        #promotionSummary .promote { color: var(--primary-dark); }
+        #promotionSummary .retain { color: var(--warning-color); }
+        #promotionSummary .remove { color: var(--danger-color); }
+        
+        .promotion-btn.confirm {
+            background: linear-gradient(135deg, var(--danger-light), var(--danger-color));
+        }
+        .promotion-btn.confirm:hover {
+            background: linear-gradient(135deg, var(--danger-color), #c62828);
+        }
+
+        @keyframes modalFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes slideIn { from { transform: translateY(-50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        
+        @media (max-width: 600px) {
+            body { padding: 10px; }
+            .container { padding: 20px; border-radius: 12px; }
+            .app-header h2 { font-size: 22px; }
+            .form-row select, .form-row input, .custom-select-trigger { padding: 12px; font-size: 15px; padding-left: 45px !important; }
+            .amount-row { flex-direction: row; flex-wrap: nowrap; }
+            .report-table { font-size: 12px; }
+            .report-table th, .report-table td { padding: 8px 6px; }
+            .receipt-modal-content { max-width: 100%; padding: 10px; }
+            .receipt-body { padding: 15px; }
+            .receipt-modal-content .madrasa-name { font-size: 20px; }
+            .receipt-modal-content .address { font-size: 10px; }
+            .receipt-modal-content .info-section { font-size: 12px; }
+            .receipt-modal-content .fee-table { font-size: 11px; }
+            .receipt-modal-content .total-section { font-size: 12px; }
+            .receipt-controls button { max-width: none; }
+            .function-box { padding: 15px; }
+            .close-details-fixed { padding: 12px 5px; font-size: 13px; }
+        }
+    </style>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+    <div id="loginContainer" class="container" style="display: block;">
+        <h2>লগইন করুন</h2>
+        <div class="form-row">
+            <label for="emailInput">ইউজারনেম (ইমেইল):</label>
+            <div class="input-wrapper">
+                <i class="fas fa-envelope input-icon"></i>
+                <input type="email" id="emailInput" placeholder="alfatahcadetmadrasha@gmail.com">
+            </div>
+        </div>
+        <div class="form-row">
+            <label for="passwordInput">পাসওয়ার্ড:</label>
+            <div class="input-wrapper">
+                <i class="fas fa-lock input-icon"></i>
+                <input type="password" id="passwordInput" placeholder="পাসওয়ার্ড">
+            </div>
+        </div>
+        <button onclick="loginUser()" class="submit-btn">লগইন</button>
+        <p id="loginError" class="error-message" style="display: none;"></p>
+    </div>
+
+    <div id="mainContainer" class="container" style="display: none;">
+        <div class="app-header">
+            <img src="https://i.ibb.co.com/FLXtN64D/20241102-181801.jpg" alt="Madrasa Logo" class="logo">
+            <h2>আল ফাতাহ ক্যাডেট মাদ্রাসা</h2>
+        </div>
+        
+        <div id="loading" class="loading">লোড হচ্ছে...</div>
+        <div id="errorMessage" class="error-message"></div>
+
+        <div class="form-row">
+            <label for="classSelect">শ্রেণী:</label>
+            <div class="input-wrapper">
+                <i class="fas fa-school input-icon"></i>
+                <select id="classSelect" onchange="populateStudents()"></select>
+            </div>
+        </div>
+        
+        <div class="form-row custom-dropdown">
+            <label for="studentSelectTrigger">শিক্ষার্থী:</label>
+            <div class="input-wrapper">
+                <i class="fas fa-user-graduate input-icon"></i>
+                <div class="custom-select-trigger" id="studentSelectTrigger" tabindex="0">শিক্ষার্থী নির্বাচন করুন</div>
+            </div>
+            <div class="custom-dropdown-list" id="studentSelectDropdown"></div>
+        </div>
+
+        <div class="payment-section" id="monthPaymentSection">
+            <div class="form-row">
+                <label for="monthSelectInput">মাসিক বেতন:</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-calendar-alt input-icon"></i>
+                    <select id="monthSelectInput" onchange="toggleMonthAmount()">
+                        <option value="">মাস নির্বাচন করুন</option>
+                        <option value="জানুয়ারি">জানুয়ারি</option>
+                        <option value="ফেব্রুয়ারি">ফেব্রুয়ারি</option>
+                        <option value="মার্চ">মার্চ</option>
+                        <option value="এপ্রিল">এপ্রিল</option>
+                        <option value="মে">মে</option>
+                        <option value="জুন">জুন</option>
+                        <option value="জুলাই">জুলাই</option>
+                        <option value="আগস্ট">আগস্ট</option>
+                        <option value="সেপ্টেম্বর">সেপ্টেম্বর</option>
+                        <option value="অক্টোবর">অক্টোবর</option>
+                        <option value="নভেম্বর">নভেম্বর</option>
+                        <option value="ডিসেম্বর">ডিসেম্বর</option>
+                    </select>
+                </div>
+            </div>
+            <div id="monthAmountContainer" class="amount-container">
+                 <div class="form-row amount-row">
+                    <div>
+                        <label for="amountSelect"></label>
+                        <div class="input-wrapper">
+                           <i class="fas fa-coins input-icon"></i>
+                           <select id="amountSelect">
+                                <option value="">পরিমাণ</option>
+                                <option value="500">৫০০</option> <option value="1000">১০০০</option>
+                                <option value="1200">১২০০</option> <option value="1400">১৪০০</option>
+                                <option value="1500">১৫০০</option>
+                           </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="amountInput"></label>
+                        <div class="input-wrapper">
+                           <i class="fas fa-bangladeshi-taka-sign input-icon"></i>
+                           <input type="number" id="amountInput" placeholder="পরিমাণ লিখুন">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="payment-section exam-payment" id="examPaymentSection">
+            <div class="form-row">
+                <label for="examSelect">পরীক্ষার ফি:</label>
+                 <div class="input-wrapper">
+                    <i class="fas fa-pen-alt input-icon"></i>
+                    <select id="examSelect" onchange="toggleExamAmount()">
+                        <option value="">পরীক্ষা নির্বাচন</option>
+                        <option value="১ম মাসিক পরীক্ষা">১ম মাসিক পরীক্ষা</option>
+                        <option value="২য় মাসিক পরীক্ষা">২য় মাসিক পরীক্ষা</option>
+                        <option value="প্রথম সাময়িক পরীক্ষা">প্রথম সাময়িক</option>
+                        <option value="৩য় মাসিক পরীক্ষা">৩য় মাসিক পরীক্ষা</option>
+                        <option value="৪র্থ মাসিক পরীক্ষা">৪র্থ মাসিক পরীক্ষা</option>
+                        <option value="দ্বিতীয় সাময়িক পরীক্ষা">দ্বিতীয় সাময়িক</option>
+                        <option value="৫ম মাসিক পরীক্ষা">৫ম মাসিক পরীক্ষা</option>
+                        <option value="৬ষ্ঠ মাসিক পরীক্ষা">৬ষ্ঠ মাসিক পরীক্ষা</option>
+                        <option value="বার্ষিক পরীক্ষা">বার্ষিক পরীক্ষা</option>
+                    </select>
+                </div>
+            </div>
+            <div id="examAmountContainer" class="amount-container">
+                <div class="form-row amount-row">
+                    <div>
+                        <label for="examAmountSelect"> </label>
+                        <div class="input-wrapper">
+                            <i class="fas fa-coins input-icon"></i>
+                            <select id="examAmountSelect">
+                                <option value="">পরিমাণ</option>
+                                <option value="200">২০০</option> <option value="300">৩০০</option>
+                                <option value="400">৪০০</option> <option value="500">৫০০</option>
+                                <option value="600">৬০০</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="examAmountInput"></label>
+                        <div class="input-wrapper">
+                           <i class="fas fa-bangladeshi-taka-sign input-icon"></i>
+                           <input type="number" id="examAmountInput" placeholder="পরিমাণ লিখুন">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-row">
+            <label for="note">নোট:</label>
+            <div class="input-wrapper">
+                <i class="fas fa-pen-to-square input-icon"></i>
+                <input id="note" placeholder="ঐচ্ছিক নোট লিখুন">
+            </div>
+        </div>
+
+        <div id="backdateContainer">
+            <label for="backdateYearSelect">বিগত বছরের জন্য:</label>
+            <select id="backdateYearSelect"></select>
+        </div>
+
+        <div class="form-row">
+            <button id="submitPaymentBtn" class="submit-btn"><i class="fas fa-check-circle"></i> সাবমিট করুন</button>
+        </div>
+        
+        <div class="function-box box-history">
+            <div class="section">
+                <h3><i class="fas fa-history"></i>লেনদেন ইতিহাস</h3>
+                <div class="filter-group">
+                    <div class="filter-item" style="flex-basis: 120px;">
+                        <label for="yearFilterHistory">বছর:</label>
+                        <select id="yearFilterHistory" onchange="searchByName()"></select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="searchName">খুঁজুন:</label>
+                        <input type="text" id="searchName" placeholder="নাম বা সিরিয়াল নং" oninput="searchByName()">
+                    </div>
+                </div>
+                <div id="outstandingBox" class="outstanding-box"></div>
+                <h4 id="historyTitle">সাম্প্রতিক লেনদেন</h4>
+                <div id="historyBox" class="history-box"></div>
+            </div>
+        </div>
+
+        <div class="function-box box-monthly">
+            <div class="section">
+                <h3 id="monthlyReportTitle"><i class="fas fa-chart-line"></i>মাসিক বেতন রিপোর্ট</h3>
+                <div class="filter-group">
+                    <div class="filter-item">
+                        <label for="monthFilter">মাস:</label>
+                        <select id="monthFilter" onchange="renderNonPaidList(); renderPaidList();"></select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="classFilterMonth">শ্রেণী:</label>
+                        <select id="classFilterMonth" onchange="renderNonPaidList(); renderPaidList();"><option value="">সব শ্রেণী</option></select>
+                    </div>
+                </div>
+                <div id="paidTitle" class="paid-title"></div>
+                <div id="nonPaidTitle" class="non-paid-title"></div>
+                <button onclick="toggleNonPaidDetails()" class="details-btn" style="display: block; margin: 15px auto 0;"><i class="fas fa-info-circle"></i> বিস্তারিত দেখুন</button>
+                <table id="nonPaidDetailsTable" class="report-table non-paid-details-table">
+                    <thead><tr><th>নং</th><th>নাম</th><th>শ্রেণী</th><th>বকেয়া মাস</th><th>মোবাইল</th></tr></thead>
+                    <tbody id="nonPaidDetailsTableBody"></tbody>
+                </table>
+                <span id="closeNonPaidDetailsBtn" class="close-details-fixed" onclick="toggleNonPaidDetails()">বন্ধ করুন</span>
+            </div>
+        </div>
+        
+        <div class="function-box box-exam">
+            <div class="section">
+                <h3 class="paid-title">পরীক্ষার ফি রিপোর্ট</h3>
+                <div class="filter-group">
+                    <div class="filter-item">
+                        <label for="examFilter">পরীক্ষা:</label>
+                        <select id="examFilter" onchange="renderNonPaidExamList()"></select>
+                    </div>
+                    <div class="filter-item">
+                        <label for="classFilterExam">শ্রেণী:</label>
+                        <select id="classFilterExam" onchange="renderNonPaidExamList()"><option value="">সব শ্রেণী</option></select>
+                    </div>
+                </div>
+                <div id="examCollectionInfo" class="exam-collection-info"></div>
+                <div id="nonPaidExamInfo" class="non-paid-exam-info"></div>
+                <button onclick="toggleNonPaidExamDetails()" class="details-btn" style="display: block; margin: 15px auto 0;"><i class="fas fa-info-circle"></i> বিস্তারিত দেখুন</button>
+                <table class="report-table non-paid-exam-details-table">
+                    <thead><tr><th>নং</th><th>নাম</th><th>শ্রেণী</th><th>পরীক্ষা</th><th>মোবাইল</th></tr></thead>
+                    <tbody id="nonPaidExamTableBody"></tbody>
+                </table>
+                 <span id="closeNonPaidExamDetailsBtn" class="close-details-fixed" onclick="toggleNonPaidExamDetails()">বন্ধ করুন</span>
+            </div>
+        </div>
+
+        <div class="function-box box-share">
+            <div class="section">
+                <h3><i class="fas fa-code-branch"></i>রিপোর্ট শেয়ার</h3>
+                <div class="filter-group">
+                    <div class="filter-item">
+                        <label for="shareType">ধরন:</label>
+                        <select id="shareType" onchange="toggleShareClass()">
+                            <option value="">ধরন নির্বাচন</option>
+                            <option value="মাসিক">মাসিক</option>
+                            <option value="পরীক্ষা">পরীক্ষা</option>
+                            <option value="বাৎসরিক">বাৎসরিক</option>
+                        </select>
+                    </div>
+                    <div class="filter-item" id="shareClassContainer" style="display:none;">
+                        <label for="shareClass">শ্রেণী:</label>
+                        <select id="shareClass"><option value="">সব শ্রেণী</option></select>
+                    </div>
+                </div>
+                <div class="form-row button-group">
+                    <button class="preview-btn" id="previewBtn" onclick="previewReport()"><i class="fas fa-eye"></i> প্রিভিউ</button>
+                    <button onclick="copyReport()" class="copy-btn" id="copyBtn"><i class="fas fa-copy"></i> কপি</button>
+                </div>
+                <div id="reportPreviewSection" style="display:none;">
+                    <textarea id="reportPreview" rows="20" class="report-preview"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <button class="promotion-btn" onclick="openPromotionModal()" style="width: 100%; margin-top: 25px; background: linear-gradient(135deg, #673ab7, #512da8);"><i class="fas fa-layer-group"></i> নতুন শিক্ষাবর্ষ / ক্লাস প্রমোশন</button>
+        
+        <div id="paidExamModal" class="modal">
+            <div class="modal-content">
+                <h3 id="modalTitle"></h3>
+                <table class="report-table">
+                    <thead>
+                        <tr><th>নং</th><th>নাম</th><th>শ্রেণী</th><th>পরিমাণ</th><th>তারিখ</th><th>মোবাইল</th></tr>
+                    </thead>
+                    <tbody id="paidExamTableBody"></tbody>
+                </table>
+                 <button onclick="closeModal('paidExamModal')" class="close-btn" style="display: block; margin: 15px auto 0;">বন্ধ করুন</button>
+            </div>
+        </div>
+
+        <div id="paidMonthModal" class="modal">
+            <div class="modal-content">
+                <h3 id="paidMonthModalTitle"></h3>
+                <table class="report-table">
+                    <thead>
+                        <tr><th>নং</th><th>নাম</th><th>শ্রেণী</th><th>পরিমাণ</th><th>তারিখ</th><th>মোবাইল</th></tr>
+                    </thead>
+                    <tbody id="paidMonthTableBody"></tbody>
+                </table>
+                 <button onclick="closeModal('paidMonthModal')" class="close-btn" style="display: block; margin: 15px auto 0;">বন্ধ করুন</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="addStudentModal" class="modal">
+        <div class="modal-content">
+            <h3>নতুন শিক্ষার্থী যোগ করুন</h3>
+            <div class="form-row">
+                <label for="newStudentName">শিক্ষার্থীর নাম:</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user-plus input-icon"></i>
+                    <input type="text" id="newStudentName" placeholder="সম্পূর্ণ নাম লিখুন">
+                </div>
+            </div>
+            <div class="form-row">
+                <label for="newFatherName">বাবার নাম:</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user-tie input-icon"></i>
+                    <input type="text" id="newFatherName" placeholder="বাবার নাম লিখুন">
+                </div>
+            </div>
+            <div class="form-row">
+                <label for="newMobileNumber">মোবাইল নম্বর (ঐচ্ছিক):</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-mobile-alt input-icon"></i>
+                    <input type="text" id="newMobileNumber" placeholder="মোবাইল নম্বর লিখুন">
+                </div>
+            </div>
+            <button onclick="addNewStudent()" class="submit-btn">যোগ করুন</button>
+            <button onclick="closeModal('addStudentModal')" class="close-btn" style="margin-left: 10px;">বাতিল</button>
+        </div>
+    </div>
+
+    <div id="customAlertModal" class="modal">
+        <div class="modal-content alert-modal-content">
+            <div id="alertIcon" class="alert-icon"></div>
+            <h3 id="alertTitle"></h3>
+            <p id="alertMessage"></p>
+            <button onclick="closeModal('customAlertModal')" class="close-btn">বন্ধ করুন</button>
+        </div>
+    </div>
+
+    <div id="promotionModal" class="modal">
+        <div class="modal-content">
+            <h3 style="margin-bottom: 25px;"><i class="fas fa-layer-group"></i> ছাত্র প্রমোশন সিস্টেম</h3>
+
+            <div id="promotionStep1">
+                <h4>ধাপ ১: শ্রেণী নির্বাচন করুন</h4>
+                <p style="font-size: 14px; color: #555;">আপনি কোন শ্রেণীর ছাত্রদের প্রমোশন প্রক্রিয়া শুরু করতে চান, তা নির্বাচন করুন।</p>
+                <div class="form-row">
+                    <label for="promotionFromClass">বর্তমান শ্রেণী:</label>
+                    <select id="promotionFromClass"></select>
+                </div>
+                <button class="promotion-btn" onclick="loadStudentsForPromotion()"><i class="fas fa-arrow-right"></i> পরবর্তী ধাপে যান</button>
+            </div>
+
+            <div id="promotionStep2" style="display: none;">
+                <h4 id="promotionStep2Title"></h4>
+                <div class="filter-group" style="background-color: #f0f0f0; padding: 10px; border-radius: 8px;">
+                    <div class="filter-item">
+                        <label for="promotionSetAllAction">সকলের জন্য নির্ধারণ করুন:</label>
+                        <select id="promotionSetAllAction">
+                            <option value="promote">প্রমোশন দিন</option>
+                            <option value="retain">একই ক্লাসে রাখুন</option>
+                            <option value="remove">স্নাতক/বাতিল করুন</option>
+                        </select>
+                    </div>
+                    <button class="details-btn" onclick="applyBulkAction()" style="margin: 0; padding: 8px 12px; font-size: 14px;">প্রয়োগ</button>
+                </div>
+
+                <div style="max-height: 300px; overflow-y: auto; margin-top: 15px;">
+                    <table id="promotionStudentTable" class="report-table">
+                        <thead>
+                            <tr>
+                                <th>নং</th>
+                                <th>নাম</th>
+                                <th>করণীয় (Action)</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+
+                <div id="promotionToClassContainer" class="form-row" style="display: none; margin-top: 20px;">
+                    <label for="promotionToClass">যাদের প্রমোশন দেওয়া হবে, তাদের নতুন শ্রেণী:</label>
+                    <select id="promotionToClass"></select>
+                </div>
+                <div class="button-group" style="margin-top:20px;">
+                    <button class="details-btn" onclick="openPromotionModal()" style="background: var(--warning-color);"><i class="fas fa-arrow-left"></i> পেছনে যান</button>
+                    <button class="promotion-btn" onclick="reviewPromotion()"><i class="fas fa-eye"></i> রিভিউ দেখুন</button>
+                </div>
+            </div>
+
+            <div id="promotionStep3" style="display: none;">
+                <h4>ধাপ ৩: চূড়ান্ত সারাংশ ও নিশ্চিতকরণ</h4>
+                <p style="font-size: 14px; color: #555;">অনুগ্রহ করে নিচের পরিবর্তনগুলো ভালোভাবে দেখে নিন। নিশ্চিত করলে ডাটাবেজে এই পরিবর্তনগুলো স্থায়ীভাবে সেভ হয়ে যাবে।</p>
+                <div id="promotionSummary"></div>
+                 <div class="button-group" style="margin-top:20px;">
+                    <button class="details-btn" onclick="document.getElementById('promotionStep3').style.display='none'; document.getElementById('promotionStep2').style.display='block';" style="background: var(--warning-color);"><i class="fas fa-edit"></i> পরিবর্তন করুন</button>
+                    <button class="promotion-btn confirm" onclick="executePromotion()"><i class="fas fa-check-circle"></i> নিশ্চিত করুন</button>
+                </div>
+            </div>
+             <button onclick="closeModal('promotionModal')" class="close-btn" style="display: block; margin: 25px auto 0;">বাতিল করুন</button>
+        </div>
+    </div>
+
+
+    <div id="receiptModal" class="modal">
+        <div class="receipt-modal-content">
+            <div id="receiptSuccessMessage" class="receipt-success-message" style="display: none;"></div> 
+            
+            <div class="receipt-body" id="receiptBody">
+                <div class="header">
+                    <div class="bismillah">বিসমিল্লাহি তা'য়ালা</div>
+                    <h1 class="madrasa-name">আল ফাতাহ ক্যাডেট মাদ্রাসা</h1>
+                    <p class="address">কানিকাটা রোড , নীলগঞ্জ মোড় সংলগ্ন, কিশোরগঞ্জ। ০১৯২৭-০৪৫৩৪০</p>
+                </div>
+                <div class="divider"></div>
+                <h2 class="receipt-title">বেতন আদায়ের রশিদ</h2>
+                <div class="info-section">
+                    <div class="info-row">
+                        <div class="info-field">
+                            <label>ক্রমিক নং:</label><span class="line" id="receiptSerial"></span>
+                        </div>
+                        <div class="info-field">
+                            <label>তারিখ:</label><span class="line" id="receiptDate"></span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-field full-width">
+                            <label>ছাত্র/ছাত্রীর নাম:</label><span class="line" id="receiptStudentName"></span>
+                        </div>
+                    </div>
+                    <div class="info-row">
+                        <div class="info-field">
+                            <label>শ্রেণি:</label><span class="line" id="receiptClass"></span>
+                        </div>
+                         <div class="info-field">
+                            <label>শাখা:</label><span class="line"></span>
+                        </div>
+                        <div class="info-field">
+                            <label>রোল নং:</label><span class="line"></span>
+                        </div>
+                    </div>
+                </div>
+                <table class="fee-table">
+                    <thead>
+                        <tr>
+                            <th class="col-no">নং</th>
+                            <th class="col-desc">বিবরণ</th>
+                            <th class="col-amount">টাকা</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td class="col-no">০১.</td> <td class="col-desc">ভর্তি/পুনঃ ভর্তি</td> <td class="col-amount" id="receiptAmountAdmission"></td></tr>
+                        <tr><td class="col-no">০২.</td> <td class="col-desc" id="receiptDescMonth">বেতন</td> <td class="col-amount" id="receiptAmountMonth"></td></tr>
+                        <tr><td class="col-no">০৩.</td> <td class="col-desc">বিলম্ব ফি/জরিমানা/সেশন ফি</td> <td class="col-amount" id="receiptAmountLatefee"></td></tr>
+                        <tr><td class="col-no">০৪.</td> <td class="col-desc" id="receiptDescExam">পরীক্ষা ফি</td> <td class="col-amount" id="receiptAmountExam"></td></tr>
+                        <tr><td class="col-no">০৫.</td> <td class="col-desc">খাতা/ডাইরী/সিলেবাস/বেইজ/রেজাল্ট সীট</td> <td class="col-amount" id="receiptAmountStationery"></td></tr>
+                        <tr><td class="col-no">০৬.</td> <td class="col-desc">রেজিস্ট্রেশন ফি/বোর্ড ফি</td> <td class="col-amount" id="receiptAmountReg"></td></tr>
+                        <tr><td class="col-no">০৭.</td> <td class="col-desc">আবাসিক সীট ভাড়া/নাস্তা/কাপড় ধুলাই</td> <td class="col-amount" id="receiptAmountResidential"></td></tr>
+                        <tr><td class="col-no">০৮.</td> <td class="col-desc">অন্যান্য</td> <td class="col-amount" id="receiptAmountOthers"></td></tr>
+                        <tr><td class="col-no">০৯.</td> <td class="col-desc"></td> <td class="col-amount"></td></tr>
+                    </tbody>
+                </table>
+                <div class="footer-summary">
+                    <div class="amount-in-words">
+                        কথায়ঃ <span id="receiptTotalInWords"></span>
+                    </div>
+                    <div class="total-section">
+                        <span>মোট =</span><span id="receiptTotal"></span>
+                    </div>
+                </div>
+                <div class="signatures">
+                    <div class="signature-box"><div class="signature-line">প্রধানের স্বাক্ষর</div></div>
+                    <div class="signature-box"><div class="signature-line">আদায়কারী</div></div>
+                </div>
+            </div>
+             <div class="receipt-controls">
+                <button onclick="shareReceiptToWhatsApp()" class="share-btn whatsapp-btn"><i class="fab fa-whatsapp"></i> হোয়াটসঅ্যাপ</button>
+                <button onclick="shareReceiptAsImage()" class="share-btn"><i class="fas fa-share-alt"></i> শেয়ার</button>
+                <button onclick="closeModal('receiptModal')" class="close-btn"><i class="fas fa-times"></i> বন্ধ</button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    const firebaseConfig = {
+        apiKey: "AIzaSyAhrAlpME1n61fnA9y1Tmui4AUcmyi4oTY",
+        authDomain: "sekendpoject-82176.firebaseapp.com",
+        databaseURL: "https://sekendpoject-82176-default-rtdb.firebaseio.com",
+        projectId: "sekendpoject-82176",
+        storageBucket: "sekendpoject-82176.firebasestorage.app",
+        messagingSenderId: "576160441569",
+        appId: "1:576160441569:web:4a6672566b7b7d6a3183a0",
+        measurementId: "G-FLDXV9R6DW"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const database = firebase.database();
+    const auth = firebase.auth();
+
+    let currentReceiptInfo = null;
+    let promotionPlan = {};
+
+    auth.onAuthStateChanged((user) => { if (user) { document.getElementById('loginContainer').style.display = 'none'; document.getElementById('mainContainer').style.display = 'block'; loadDataFromFirebase(); } else { document.getElementById('loginContainer').style.display = 'block'; document.getElementById('mainContainer').style.display = 'none'; } });
+    function loginUser() { const email = document.getElementById('emailInput').value; const password = document.getElementById('passwordInput').value; const errorElement = document.getElementById('loginError'); auth.signInWithEmailAndPassword(email, password).catch((error) => { errorElement.textContent = 'লগইন ব্যর্থ: ' + error.message; errorElement.style.display = 'block'; }); }
+    function logoutUser() { if (confirm('আপনি কি লগআউট করতে চান?')) { auth.signOut().catch((error) => showAlert('error', 'লগআউট ত্রুটি', error.message)); } }
+    function showAlert(type, title, message) { const modal = document.getElementById('customAlertModal'); const modalContent = modal.querySelector('.alert-modal-content'); const alertIcon = document.getElementById('alertIcon'); const alertTitle = document.getElementById('alertTitle'); const alertMessage = document.getElementById('alertMessage'); modalContent.classList.remove('alert-success', 'alert-error'); alertIcon.innerHTML = ''; alertTitle.textContent = title; alertMessage.innerHTML = message; if (type === 'success') { modalContent.classList.add('alert-success'); alertIcon.innerHTML = '<i class="fas fa-check-circle"></i>'; } else { modalContent.classList.add('alert-error'); alertIcon.innerHTML = '<i class="fas fa-times-circle"></i>'; } modal.style.display = 'flex'; }
+    function closeModal(modalId) { const modal = document.getElementById(modalId); if (modal) { modal.style.display = 'none'; } }
+    const CLASS_ORDER = ["প্রি-প্লে", "প্লে", "নার্সারি", "প্রথম শ্রেণী", "দ্বিতীয় শ্রেণী", "তৃতীয় শ্রেণী", "চতুর্থ শ্রেণী", "পঞ্চম শ্রেণী", "ষষ্ঠ শ্রেণী", "সপ্তম শ্রেণী", "অষ্টম শ্রেণী", "নবম শ্রেণী", "দশম শ্রেণী", "নূরানী বিভাগ", "নাজেরা বিভাগ", "হিফজ বিভাগ"];
+    const DEFAULT_STUDENTS_BY_CLASS = Object.fromEntries(CLASS_ORDER.map(c => [c, []]));
+    let STUDENTS_BY_CLASS = {}, paymentData = {}, mobileData = {}, historyLog = [];
+    const MONTHS = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+    const EXAMS = ["১ম মাসিক পরীক্ষা", "২য় মাসিক পরীক্ষা", "প্রথম সাময়িক পরীক্ষা", "৩য় মাসিক পরীক্ষা", "৪র্থ মাসিক পরীক্ষা", "দ্বিতীয় সাময়িক পরীক্ষা", "৫ম মাসিক পরীক্ষা", "৬ষ্ঠ মাসিক পরীক্ষা", "বার্ষিক পরীক্ষা"];
+    let selectedStudentSerial = '', selectedStudentName = '', selectedClass = '', selectedStudentJoinDate = null;
+    
+    function toggleMonthAmount() {
+        const section = document.getElementById('monthPaymentSection');
+        const select = document.getElementById('monthSelectInput');
+        if (select.value) { section.classList.add('active'); } else { section.classList.remove('active'); }
+    }
+    function toggleExamAmount() {
+        const section = document.getElementById('examPaymentSection');
+        const select = document.getElementById('examSelect');
+        if (select.value) { section.classList.add('active'); } else { section.classList.remove('active'); }
+    }
+    
+    function resetForm() {
+        document.getElementById('studentSelectTrigger').textContent = 'শিক্ষার্থী নির্বাচন করুন';
+        selectedStudentSerial = ''; selectedStudentName = ''; selectedStudentJoinDate = null;
+        document.getElementById('monthSelectInput').value = '';
+        document.getElementById('amountSelect').value = '';
+        document.getElementById('amountInput').value = '';
+        toggleMonthAmount();
+        document.getElementById('examSelect').value = '';
+        document.getElementById('examAmountSelect').value = '';
+        document.getElementById('examAmountInput').value = '';
+        toggleExamAmount();
+        document.getElementById('note').value = '';
+        document.getElementById('backdateContainer').style.display = 'none';
+        document.getElementById('backdateYearSelect').value = '';
+        populateYearFilter(); // Reset year filter to default when form is reset
+    }
+
+    function loadDataFromFirebase() { showLoading(true); const refs = { studentsByClass: database.ref('studentsByClass'), paymentData: database.ref('paymentData'), mobileData: database.ref('mobileData'), historyLog: database.ref('historyLog'), alumni: database.ref('alumni') }; refs.studentsByClass.once('value').then(snap => { STUDENTS_BY_CLASS = snap.exists() ? snap.val() : DEFAULT_STUDENTS_BY_CLASS; populateClasses(); populateClassFilters(); populateStudents(); }).catch(err => showError("ছাত্র লোড ত্রুটি: " + err.message)); refs.paymentData.on('value', snap => { paymentData = snap.exists() ? snap.val() : {}; if(document.getElementById('monthFilter').value) { renderNonPaidList(); renderPaidList(); } if(document.getElementById('examFilter').value) { renderNonPaidExamList(); } }); refs.mobileData.on('value', snap => { mobileData = snap.exists() ? snap.val() : {}; }); refs.historyLog.on('value', snap => { historyLog = snap.exists() ? (Array.isArray(snap.val()) ? snap.val() : Object.values(snap.val())) : []; renderHistory(); }); showLoading(false); }
+    function saveToFirebase() { 
+        showLoading(true); 
+        Promise.all([ 
+            database.ref('studentsByClass').set(STUDENTS_BY_CLASS), 
+            database.ref('paymentData').set(paymentData), 
+            database.ref('mobileData').set(mobileData), 
+            database.ref('historyLog').set(historyLog) 
+        ]).then(() => {
+            showLoading(false);
+            console.log("Data saved successfully.");
+        }).catch(err => { 
+            showError("সেভ ত্রুটি: " + err.message); 
+            showLoading(false); 
+        }); 
+    }
+    function showLoading(show) { document.getElementById('loading').style.display = show ? 'block' : 'none'; }
+    function showError(message) { const el = document.getElementById('errorMessage'); el.textContent = message; el.style.display = 'block'; setTimeout(() => { el.style.display = 'none'; }, 5000); }
+    function populateSelectWithOptions(selectId, options, initialOption) { const select = document.getElementById(selectId); select.innerHTML = `<option value="">${initialOption}</option>`; options.forEach(opt => select.innerHTML += `<option value="${opt}">${opt}</option>`); }
+    function populateClassFilters() { ['classFilterMonth', 'classFilterExam', 'shareClass'].forEach(id => populateSelectWithOptions(id, CLASS_ORDER, 'সব শ্রেণী')); }
+    function toggleShareClass() { const display = document.getElementById('shareType').value ? 'flex' : 'none'; document.getElementById('shareClassContainer').style.display = display; }
+    function populateClasses() { populateSelectWithOptions('classSelect', CLASS_ORDER, 'শ্রেণী নির্বাচন'); }
+    function openAddStudentModal() { const className = document.getElementById('classSelect').value; if (!className) { showAlert('error', 'শ্রেণী নির্বাচন করুন', 'নতুন শিক্ষার্থী যোগ করার আগে অনুগ্রহ করে একটি শ্রেণী নির্বাচন করুন।'); return; } document.getElementById('studentSelectDropdown').classList.remove('active'); document.getElementById('newStudentName').value = ''; document.getElementById('newFatherName').value = ''; document.getElementById('newMobileNumber').value = ''; document.getElementById('addStudentModal').style.display = 'flex'; document.getElementById('newStudentName').focus(); }
+    function addNewStudent() {
+        const className = document.getElementById('classSelect').value;
+        const studentName = document.getElementById('newStudentName').value.trim();
+        const fatherName = document.getElementById('newFatherName').value.trim();
+        const mobileNumber = document.getElementById('newMobileNumber').value.trim();
+        if (!studentName || !fatherName) {
+            showAlert('error', 'ফর্ম পূরণ করুন', 'শিক্ষার্থী এবং বাবার নাম উভয়ই পূরণ করা আবশ্যক।');
+            return;
+        }
+        const isDuplicate = STUDENTS_BY_CLASS[className]?.some(s => s.name.toLowerCase() === studentName.toLowerCase());
+        if (isDuplicate) {
+            showAlert('error', 'ডুপ্লিকেট শিক্ষার্থী', `"${studentName}" নামে এই শ্রেণীতে ইতিমধ্যে একজন শিক্ষার্থী রয়েছে।`);
+            return;
+        }
+        const newSerial = getNextSerial();
+        const joinDate = new Date().toLocaleDateString('bn-BD', { day: '2-digit', month: '2-digit', year: 'numeric' });
+        const newStudent = { serial: newSerial, name: studentName, father: fatherName, joinDate: joinDate };
+        if (!STUDENTS_BY_CLASS[className]) STUDENTS_BY_CLASS[className] = [];
+        STUDENTS_BY_CLASS[className].push(newStudent);
+        if (mobileNumber) {
+            mobileData[newSerial] = mobileNumber;
+        }
+        saveToFirebase();
+        populateStudents();
+        closeModal('addStudentModal');
+        showAlert('success', 'সফলভাবে যোগ হয়েছে', `"${studentName}"-কে সফলভাবে যোগ করা হয়েছে।<br>তার নতুন সিরিয়াল নম্বর হলো: ${newSerial}`);
+    }
+    function populateStudents() { resetForm(); selectedClass = document.getElementById('classSelect').value; const studentDropdown = document.getElementById('studentSelectDropdown'); studentDropdown.innerHTML = ''; if (selectedClass && STUDENTS_BY_CLASS[selectedClass]) { STUDENTS_BY_CLASS[selectedClass].sort((a,b) => a.serial - b.serial).forEach(student => { const item = document.createElement('div'); item.className = 'custom-dropdown-item'; item.textContent = `${student.serial} - ${student.name}`; item.dataset.name = student.name; item.dataset.serial = student.serial; item.dataset.joindate = student.joinDate || ''; studentDropdown.appendChild(item); }); } studentDropdown.innerHTML += `<div class="custom-dropdown-item add-student-btn" onclick="openAddStudentModal()"><i class="fas fa-user-plus"></i> নতুন শিক্ষার্থী যোগ করুন</div>`; studentDropdown.classList.remove('active'); }
+    document.getElementById('studentSelectTrigger').addEventListener('click', () => { const classSelect = document.getElementById('classSelect').value; if (!classSelect) { showAlert('error', 'শ্রেণী নির্বাচন করুন', 'শিক্ষার্থী নির্বাচন করার আগে অনুগ্রহ করে একটি শ্রেণী নির্বাচন করুন।'); return; } document.getElementById('studentSelectDropdown').classList.toggle('active'); });
+    document.addEventListener('click', (e) => { if (!document.querySelector('.custom-dropdown').contains(e.target)) { document.getElementById('studentSelectDropdown').classList.remove('active'); } });
+    let deleteTimer; document.getElementById('studentSelectDropdown').addEventListener('mousedown', (e) => { const item = e.target.closest('.custom-dropdown-item'); if (!item || item.classList.contains('add-student-btn')) return; deleteTimer = setTimeout(() => { const studentName = item.dataset.name; const studentSerial = item.dataset.serial; if (confirm(`আপনি কি "${studentName}" (সিরিয়াল: ${studentSerial})-কে তালিকা থেকে মুছে ফেলতে চান?`)) { deleteStudent(selectedClass, parseInt(studentSerial)); } }, 3000); e.preventDefault(); }); document.getElementById('studentSelectDropdown').addEventListener('mouseup', () => clearTimeout(deleteTimer)); document.getElementById('studentSelectDropdown').addEventListener('mouseleave', () => clearTimeout(deleteTimer)); document.getElementById('studentSelectDropdown').addEventListener('touchstart', (e) => { const item = e.target.closest('.custom-dropdown-item'); if (!item || item.classList.contains('add-student-btn')) return; deleteTimer = setTimeout(() => { const studentName = item.dataset.name; const studentSerial = item.dataset.serial; if (confirm(`আপনি কি "${studentName}" (সিরিয়াল: ${studentSerial})-কে তালিকা থেকে মুছে ফেলতে চান?`)) { deleteStudent(selectedClass, parseInt(studentSerial)); } }, 3000); e.stopPropagation(); }); document.getElementById('studentSelectDropdown').addEventListener('touchend', () => clearTimeout(deleteTimer));
+    document.getElementById('studentSelectDropdown').addEventListener('click', (e) => {
+        const item = e.target.closest('.custom-dropdown-item');
+        if (!item || item.classList.contains('add-student-btn')) return;
+        selectedStudentName = item.dataset.name;
+        selectedStudentSerial = item.dataset.serial;
+        selectedStudentJoinDate = item.dataset.joindate;
+        document.getElementById('studentSelectTrigger').textContent = `${item.dataset.serial} - ${selectedStudentName}`;
+        document.getElementById('studentSelectDropdown').classList.remove('active');
+        document.getElementById('backdateContainer').style.display = 'none';
+
+        let studentStartYear = null;
+        if (selectedStudentJoinDate) {
+            const dateParts = selectedStudentJoinDate.split('/');
+            if (dateParts.length === 3) {
+                const bengaliYear = dateParts[2];
+                const englishYearString = bengaliYear.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+                const joinYear = parseInt(englishYearString, 10);
+                if (!isNaN(joinYear)) {
+                    studentStartYear = joinYear;
+                }
+            }
+        }
+        populateYearFilter(studentStartYear); 
+        searchByName(); 
+    });
+
+    function getNextSerial() { const allSerials = Object.values(STUDENTS_BY_CLASS).flat().map(s => s.serial); return allSerials.length > 0 ? Math.max(...allSerials) + 1 : 1; }
+    function deleteStudent(className, studentSerial) { if (!className || !studentSerial) return; STUDENTS_BY_CLASS[className] = STUDENTS_BY_CLASS[className].filter(s => s.serial !== studentSerial); saveToFirebase(); populateStudents(); showAlert('success', 'ডিলিট সম্পন্ন', `ছাত্রকে তালিকা থেকে মুছে ফেলা হয়েছে।`); }
+    function populateMonths() { const monthFilter = document.getElementById('monthFilter'); const currentMonthIndex = new Date().getMonth(); monthFilter.innerHTML = MONTHS.map(m => `<option value="${m}">${m}</option>`).join(''); monthFilter.selectedIndex = currentMonthIndex; }
+    function populateExams() { populateSelectWithOptions('examFilter', EXAMS, 'পরীক্ষা নির্বাচন'); }
+    
+    function populateYearFilter(startYearOverride) {
+        const yearFilter = document.getElementById('yearFilterHistory');
+        const currentYear = new Date().getFullYear();
+        let startYear = startYearOverride || new Date().getFullYear();
+
+        if (startYear > currentYear) startYear = currentYear;
+
+        yearFilter.innerHTML = '';
+        for (let year = currentYear; year >= startYear; year--) {
+            yearFilter.innerHTML += `<option value="${year}">${year}</option>`;
+        }
+        yearFilter.value = String(currentYear);
+    }
+
+    function formatAmount(amount) { if(!amount || amount <= 0) return ''; return String(Math.floor(amount)).replace(/\B(?=(\d{3})+(?!\d))/g, ',').replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]); }
+    function getStudentBySerial(serial) { serial = parseInt(serial); for (const className in STUDENTS_BY_CLASS) { const student = STUDENTS_BY_CLASS[className].find(s => s.serial === serial); if (student) return { ...student, className }; } return null; }
+    function numberToBengaliWords(num) { if (num === 0) return 'শূন্য টাকা মাত্র'; const units = ['', 'এক', 'দুই', 'তিন', 'চার', 'পাঁচ', 'ছয়', 'সাত', 'আট', 'নয়', 'দশ', 'এগারো', 'বারো', 'তেরো', 'চৌদ্দ', 'পনেরো', 'ষোল', 'সতেরো', 'আঠারো', 'উনিশ']; const tens = ['', '', 'বিশ', 'ত্রিশ', 'চল্লিশ', 'পঞ্চাশ', 'ষাট', 'সত্তর', 'আশি', 'নব্বই']; const format = (n, txt) => n > 0 ? (convert(n) + ' ' + txt + ' ') : ''; function convert(n) { if (n < 20) return units[n]; if (n < 100) return tens[Math.floor(n / 10)] + (n % 10 !== 0 ? ' ' + units[n % 10] : ''); if (n < 1000) return units[Math.floor(n / 100)] + ' শত' + (n % 100 !== 0 ? ' ' + convert(n % 100) : ''); return convert(Math.floor(n / 1000)) + ' হাজার' + (n % 1000 !== 0 ? ' ' + convert(n % 1000) : ''); } let words = format(Math.floor(num / 10000000), 'কোটি') + format(Math.floor((num % 10000000) / 100000), 'লক্ষ') + format(Math.floor((num % 100000) / 1000), 'হাজার') + format(Math.floor((num % 1000) / 100), 'শত') + convert(num % 100); return words.trim().replace(/\s+/g, ' ') + ' টাকা মাত্র'; }
+    function showReceipt(studentInfo, paymentDetails, successMessage) { currentReceiptInfo = studentInfo; const successMsgElement = document.getElementById('receiptSuccessMessage'); if (successMessage) { successMsgElement.innerHTML = successMessage; successMsgElement.style.display = 'block'; } else { successMsgElement.style.display = 'none'; } document.getElementById('receiptAmountAdmission').textContent = ''; document.getElementById('receiptAmountMonth').textContent = ''; document.getElementById('receiptAmountLatefee').textContent = ''; document.getElementById('receiptAmountExam').textContent = ''; document.getElementById('receiptAmountStationery').textContent = ''; document.getElementById('receiptAmountReg').textContent = ''; document.getElementById('receiptAmountResidential').textContent = ''; document.getElementById('receiptAmountOthers').textContent = ''; document.getElementById('receiptDescMonth').textContent = 'বেতন'; document.getElementById('receiptDescExam').textContent = 'পরীক্ষা ফি'; document.getElementById('receiptSerial').textContent = studentInfo.serial; document.getElementById('receiptDate').textContent = paymentDetails.date; document.getElementById('receiptStudentName').textContent = studentInfo.name; document.getElementById('receiptClass').textContent = studentInfo.className; if (paymentDetails.monthlyAmount > 0) { document.getElementById('receiptDescMonth').textContent = `${paymentDetails.month} (${paymentDetails.year}) মাসের বেতন`; document.getElementById('receiptAmountMonth').textContent = formatAmount(paymentDetails.monthlyAmount); } if (paymentDetails.examAmount > 0) { document.getElementById('receiptDescExam').textContent = `${paymentDetails.exam} (${paymentDetails.year}) ফি`; document.getElementById('receiptAmountExam').textContent = formatAmount(paymentDetails.examAmount); } document.getElementById('receiptTotal').textContent = formatAmount(paymentDetails.totalAmount); document.getElementById('receiptTotalInWords').textContent = numberToBengaliWords(paymentDetails.totalAmount); document.getElementById('receiptModal').style.display = 'flex'; }
+    
+    function submitPayment() {
+        try {
+            const className = document.getElementById('classSelect').value;
+            const studentName = selectedStudentName;
+            const studentSerial = selectedStudentSerial;
+            const month = document.getElementById('monthSelectInput').value;
+            const exam = document.getElementById('examSelect').value;
+            const note = document.getElementById('note').value.trim();
+            const monthlyAmount = parseFloat(document.getElementById('amountSelect').value) || parseFloat(document.getElementById('amountInput').value) || 0;
+            const examAmount = parseFloat(document.getElementById('examAmountSelect').value) || parseFloat(document.getElementById('examAmountInput').value) || 0;
+
+            if (!className || !studentSerial) { return showAlert('error', 'তথ্য দিন', 'অনুগ্রহ করে শ্রেণী এবং শিক্ষার্থী নির্বাচন করুন।'); }
+            const isMonthPaymentAttempted = month && monthlyAmount > 0;
+            const isExamPaymentAttempted = exam && examAmount > 0;
+            if (!isMonthPaymentAttempted && !isExamPaymentAttempted) { return showAlert('error', 'তথ্য দিন', 'অনুগ্রহ করে মাসিক বেতন অথবা পরীক্ষার ফি এবং তার পরিমাণ লিখুন।'); }
+            
+            const backdateYear = document.getElementById('backdateYearSelect').value;
+            const paymentYear = backdateYear ? parseInt(backdateYear, 10) : new Date().getFullYear();
+
+            if (!selectedStudentJoinDate) {
+                return showAlert('error', 'ভর্তির তারিখ নেই', `এই ছাত্রের ভর্তির তারিখ সিস্টেমে পাওয়া যায়নি।<br>পেমেন্ট করার আগে অনুগ্রহ করে ছাত্রের তথ্য আপডেট করুন।`);
+            }
+            
+            const dateParts = selectedStudentJoinDate.split('/');
+            if (dateParts.length !== 3) {
+                return showAlert('error', 'ভর্তির তারিখ ত্রুটি', `ছাত্রের ভর্তির তারিখ (${selectedStudentJoinDate}) সঠিক ফরম্যাটে নেই।`);
+            }
+            
+            const bengaliYear = dateParts[2];
+            const englishYearString = bengaliYear.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+            const admissionYear = parseInt(englishYearString, 10);
+
+            if (isNaN(admissionYear)) {
+                return showAlert('error', 'ভর্তির তারিখ ত্রুটি', `ছাত্রের ভর্তির তারিখ (${selectedStudentJoinDate}) থেকে বছর বের করা সম্ভব হয়নি।`);
+            }
+
+            if (paymentYear < admissionYear) {
+                return showAlert('error', 'ভুল বছর', `এই ছাত্র <b>${admissionYear}</b> সালে ভর্তি হয়েছে।<br>আপনি <b>${admissionYear}</b> সালের আগের কোনো অর্থ প্রদান করতে পারবেন না।`);
+            }
+            
+            let duplicateAlerts = [];
+            if (isMonthPaymentAttempted && paymentData[paymentYear]?.[month]?.[studentSerial]) {
+                const prevPayment = paymentData[paymentYear][month][studentSerial];
+                const paymentTime = new Date(prevPayment.timestamp).toLocaleTimeString('bn-BD');
+                const alertMsg = `${studentSerial}। ${prevPayment.studentName} এর ${paymentYear} সালের ${month} মাসের বেতন ${formatAmount(prevPayment.amount)} টাকা ${prevPayment.date} তারিখে (${paymentTime}) পরিশোধ করা হয়েছিল।`;
+                duplicateAlerts.push(alertMsg);
+            }
+            if (isExamPaymentAttempted && paymentData[paymentYear]?.[exam]?.[studentSerial]) {
+                const prevPayment = paymentData[paymentYear][exam][studentSerial];
+                const paymentTime = new Date(prevPayment.timestamp).toLocaleTimeString('bn-BD');
+                const alertMsg = `${studentSerial}। ${prevPayment.studentName} এর ${paymentYear} সালের ${exam} ফি ${formatAmount(prevPayment.amount)} টাকা ${prevPayment.date} তারিখে (${paymentTime}) পরিশোধ করা হয়েছিল।`;
+                duplicateAlerts.push(alertMsg);
+            }
+            if (duplicateAlerts.length > 0) { showAlert('error', 'ডুপ্লিকেট পেমেন্ট', duplicateAlerts.join('<br><br>')); return; }
+            
+            const now = new Date();
+            const timestamp = now.getTime();
+            const dateStr = now.toLocaleDateString('bn-BD', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            let successMessages = [], totalAmount = 0;
+            
+            if (isMonthPaymentAttempted) {
+                if (!paymentData[paymentYear]) paymentData[paymentYear] = {};
+                if (!paymentData[paymentYear][month]) paymentData[paymentYear][month] = {};
+                paymentData[paymentYear][month][studentSerial] = { amount: monthlyAmount, className, date: dateStr, timestamp, studentName: studentName };
+                successMessages.push(`${month} মাসের বেতন`);
+                totalAmount += monthlyAmount;
+            }
+            if (isExamPaymentAttempted) {
+                if (!paymentData[paymentYear]) paymentData[paymentYear] = {};
+                if (!paymentData[paymentYear][exam]) paymentData[paymentYear][exam] = {};
+                paymentData[paymentYear][exam][studentSerial] = { amount: examAmount, className, date: dateStr, timestamp, studentName: studentName };
+                successMessages.push(`${exam} ফি`);
+                totalAmount += examAmount;
+            }
+            
+            if (successMessages.length > 0) {
+                const entryClass = isMonthPaymentAttempted && isExamPaymentAttempted ? 'both' : (isMonthPaymentAttempted ? 'month' : 'exam');
+                const entryTextForLog = successMessages.map(msg => msg.replace(' ফি', '').replace(' মাসের বেতন', '')).join(' + ');
+                const entry = `<div class="history-entry ${entryClass}"><strong>${studentSerial} - ${studentName}</strong> (${paymentYear}), ${entryTextForLog}: ${formatAmount(totalAmount)} টাকা${note ? `<div class="note">নোট: ${note}</div>` : ''}<div class="time">${now.toLocaleTimeString('bn-BD')}, ${dateStr}</div></div>`;
+                historyLog.unshift({ student: studentName, serial: studentSerial, entry, paymentType: successMessages.join(' + '), date: dateStr, year: paymentYear, timestamp });
+                
+                const studentInfo = { name: studentName, serial: studentSerial, className: className };
+                const paymentDetails = { date: dateStr, month: month, monthlyAmount: monthlyAmount, exam: exam, examAmount: examAmount, totalAmount: totalAmount, year: paymentYear };
+                const paymentDescription = successMessages.join(' ও ');
+                const successMessage = `<i class="fas fa-check-circle"></i> <b>${studentName}</b>-এর ${paymentYear} সালের ${paymentDescription} সফলভাবে জমা হয়েছে।`;
+                
+                showReceipt(studentInfo, paymentDetails, successMessage);
+                
+                saveToFirebase();
+                resetForm();
+
+                if (isMonthPaymentAttempted) {
+                    document.getElementById('monthFilter').value = month;
+                }
+                if (isExamPaymentAttempted) {
+                    document.getElementById('examFilter').value = exam;
+                }
+
+                if (isMonthPaymentAttempted) { renderNonPaidList(); renderPaidList(); }
+                if (isExamPaymentAttempted) { renderNonPaidExamList(); }
+                renderHistory();
+            }
+        } catch (error) {
+            console.error("Submission Error:", error);
+            showAlert('error', 'একটি ত্রুটি হয়েছে', 'সাবমিট করার সময় একটি অপ্রত্যাশিত সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।');
+        }
+    }
+    
+    function searchByName() {
+        const searchTerm = document.getElementById('searchName').value.trim();
+        const historyTitle = document.getElementById('historyTitle');
+        const historyBox = document.getElementById('historyBox');
+        const outstandingBox = document.getElementById('outstandingBox');
+        const selectedYear = document.getElementById('yearFilterHistory').value;
+
+        if (!searchTerm && !selectedStudentSerial) {
+            historyTitle.textContent = `${selectedYear} সালের সাম্প্রতিক লেনদেন`;
+            renderHistory();
+            outstandingBox.innerHTML = '';
+            return;
+        }
+        
+        const effectiveSearchTerm = searchTerm || selectedStudentSerial;
+        historyTitle.textContent = `"${searchTerm || selectedStudentName}" এর ${selectedYear} সালের লেনদেন`;
+
+        const convertedSearchTerm = effectiveSearchTerm.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+        const isSerial = /^\d+$/.test(convertedSearchTerm);
+        let matchedStudents = [];
+        
+        if (isSerial) {
+            const student = getStudentBySerial(parseInt(convertedSearchTerm));
+            if (student) matchedStudents.push(student);
+        } else {
+            const searchLower = effectiveSearchTerm.toLowerCase();
+            Object.entries(STUDENTS_BY_CLASS).forEach(([className, students]) => {
+                students.forEach(student => {
+                    if (student.name.toLowerCase().includes(searchLower)) {
+                        matchedStudents.push({ ...student, className });
+                    }
+                });
+            });
+        }
+        
+        const yearFilteredHistory = historyLog.filter(log => {
+            const yearMatch = log.year == selectedYear;
+            if(!yearMatch) return false;
+            
+            if (isSerial) return String(log.serial) === convertedSearchTerm;
+            return log.student.toLowerCase().includes(effectiveSearchTerm.toLowerCase());
+        });
+
+        historyBox.innerHTML = yearFilteredHistory.map(log => log.entry).join('') || `<p>${selectedYear} সালে কোনো লেনদেন পাওয়া যায়নি।</p>`;
+
+        outstandingBox.innerHTML = (matchedStudents.length > 0 ? matchedStudents : (selectedStudentSerial ? [getStudentBySerial(selectedStudentSerial)] : []))
+            .filter(Boolean).map(student => {
+            const joinDateStr = student.joinDate || 'N/A';
+            let joinYear = null;
+            if(student.joinDate) {
+                const dateParts = student.joinDate.split('/');
+                if (dateParts.length === 3) {
+                    const bengaliYear = dateParts[2];
+                    const englishYearString = bengaliYear.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+                    joinYear = parseInt(englishYearString, 10);
+                }
+            }
+            
+            let content = `<div><strong>${student.serial} - ${student.name}</strong><br>পিতা: ${student.father || 'N/A'}<br>শ্রেণী: ${student.className}`;
+            
+            if(joinYear && joinYear > selectedYear) {
+                content += `<br><strong style="color:red;">এই বছরে ছাত্রটি ভর্তি হয়নি।</strong>`;
+            } else {
+                 const outstanding = [
+                    ...MONTHS.filter(m => !paymentData[selectedYear]?.[m]?.[student.serial]),
+                    ...EXAMS.filter(e => !paymentData[selectedYear]?.[e]?.[student.serial])
+                 ];
+                 const outstandingMonths = outstanding.filter(item => MONTHS.includes(item)).map(m => `<span class="month">${m}</span>`).join(', ');
+                 const outstandingExams = outstanding.filter(item => EXAMS.includes(item)).map(e => `<span class="exam">${e}</span>`).join(', ');
+
+                content += `<br><div><b>মাসিক বকেয়া (${selectedYear}):</b> ${outstandingMonths || 'নেই'}</div>`;
+                content += `<div><b>পরীক্ষা বকেয়া (${selectedYear}):</b> ${outstandingExams || 'নেই'}</div>`;
+            }
+            content += '</div>';
+            return content;
+        }).join('<hr>') || '<p>ছাত্র পাওয়া যায়নি।</p>';
+    }
+
+    function renderNonPaidList() { 
+        const month = document.getElementById('monthFilter').value; 
+        const classFilter = document.getElementById('classFilterMonth').value; 
+        const tableBody = document.getElementById('nonPaidDetailsTableBody'); 
+        const year = new Date().getFullYear(); 
+        let count = 0, html = ''; 
+        CLASS_ORDER.forEach(className => { 
+            if ((classFilter && className !== classFilter) || !STUDENTS_BY_CLASS[className]) return; 
+            STUDENTS_BY_CLASS[className].sort((a,b) => a.serial - b.serial).forEach(student => { 
+                if (!paymentData[year]?.[month]?.[student.serial]) { 
+                    count++; 
+                    const mobileLink = mobileData[student.serial] ? `<a href="tel:${mobileData[student.serial]}" class="phone-icon" data-serial="${student.serial}">☎️</a>` : ''; 
+                    html += `<tr><td>${student.serial}</td><td>${student.name}<br><small>পিতা: ${student.father || '-'}</small></td><td>${className}</td><td>${month}</td><td>${mobileLink}</td></tr>`; 
+                } 
+            }); 
+        }); 
+        tableBody.innerHTML = html; 
+        document.getElementById('nonPaidTitle').textContent = `${month} মাসে (${year}) বেতন দেয়নি ${formatAmount(count) || '০'} জন শিক্ষার্থী `; 
+    }
+    
+    function renderPaidList() { const month = document.getElementById('monthFilter').value; const classFilter = document.getElementById('classFilterMonth').value; const year = new Date().getFullYear(); let count = 0, total = 0; const payments = paymentData[year]?.[month] ? Object.entries(paymentData[year][month]) : []; payments.forEach(([serial, data]) => { if (classFilter && data.className !== classFilter) return; count++; total += data.amount; }); document.getElementById('paidTitle').innerHTML = `${month} মাসে (${year}) বেতন দিয়েছে <span class="clickable-span" onclick="showPaidMonthStudents('${month}', document.getElementById('classFilterMonth').value)">${formatAmount(count) || '০'}</span> জন শিক্ষার্থী , মোট সংগ্রহ ${formatAmount(total) || '০'} টাকা`; }
+    function showPaidMonthStudents(month, classFilter) { if (!month) return; const modal = document.getElementById('paidMonthModal'); const tableBody = document.getElementById('paidMonthTableBody'); const year = new Date().getFullYear(); document.getElementById('paidMonthModalTitle').textContent = `${month} মাসের (${year}) বেতন প্রদানকারী`; let payments = paymentData[year]?.[month] ? Object.entries(paymentData[year][month]) : []; if(classFilter){ payments = payments.filter(([serial, data]) => data.className === classFilter); } payments.sort(([, a], [, b]) => b.timestamp - a.timestamp); tableBody.innerHTML = payments.map(([serial, data]) => { const mobileLink = mobileData[serial] ? `<a href="tel:${mobileData[serial]}" class="phone-icon" data-serial="${serial}">☎️</a>` : ''; return `<tr><td>${serial}</td><td>${data.studentName}</td><td>${data.className}</td><td>${formatAmount(data.amount)}</td><td>${data.date}</td><td>${mobileLink}</td></tr>`; }).join(''); modal.style.display = 'flex'; }
+    function showPaidExamStudents(exam, classFilter) { if (!exam) return; const modal = document.getElementById('paidExamModal'); const tableBody = document.getElementById('paidExamTableBody'); const year = new Date().getFullYear(); document.getElementById('modalTitle').textContent = `${exam} (${year}) ফি প্রদানকারী`; const studentsToProcess = getFilteredStudents(classFilter); const paidStudents = studentsToProcess .map(s => paymentData[year]?.[exam]?.[s.serial] ? { ...s, ...paymentData[year][exam][s.serial] } : null) .filter(Boolean); paidStudents.sort((a, b) => CLASS_ORDER.indexOf(a.className) - CLASS_ORDER.indexOf(b.className) || a.serial - b.serial); tableBody.innerHTML = paidStudents.map(s => { const mobileLink = mobileData[s.serial] ? `<a href="tel:${mobileData[s.serial]}" class="phone-icon" data-serial="${s.serial}">☎️</a>` : ''; return `<tr><td>${s.serial}</td><td>${s.name}</td><td>${s.className}</td><td>${formatAmount(s.amount)}</td><td>${s.date}</td><td>${mobileLink}</td></tr>`; }).join(''); modal.style.display = 'flex'; }
+
+    function renderNonPaidExamList() { 
+        const exam = document.getElementById('examFilter').value; 
+        const classFilter = document.getElementById('classFilterExam').value; 
+        const tableBody = document.getElementById('nonPaidExamTableBody'); 
+        const year = new Date().getFullYear(); 
+        if (!exam) { 
+            tableBody.innerHTML = '<tr><td colspan="5">পরীক্ষা নির্বাচন করুন।</td></tr>'; 
+            document.getElementById('examCollectionInfo').textContent = ''; 
+            document.getElementById('nonPaidExamInfo').textContent = ''; 
+            return; 
+        } 
+        let nonPaid = [], paidCount = 0, total = 0; 
+        Object.entries(STUDENTS_BY_CLASS).forEach(([className, students]) => { 
+            if (classFilter && className !== classFilter) return; 
+            students.forEach(s => { 
+                if (paymentData[year]?.[exam]?.[s.serial]) { 
+                    paidCount++; total += paymentData[year][exam][s.serial].amount; 
+                } else { 
+                    nonPaid.push({ ...s, className }); 
+                } 
+            }); 
+        }); 
+        nonPaid.sort((a,b) => a.serial - b.serial); 
+        tableBody.innerHTML = nonPaid.map(s => `<tr><td>${s.serial}</td><td>${s.name}<br><small>পিতা: ${s.father || '-'}</small></td><td>${s.className}</td><td>${exam}</td><td>${mobileData[s.serial] ? `<a href="tel:${mobileData[s.serial]}" class="phone-icon" data-serial="${s.serial}">☎️</a>` : ''}</td></tr>`).join(''); 
+        document.getElementById('examCollectionInfo').innerHTML = `${exam}-এর (${year}) ফি, দিয়েছেন <span onclick="showPaidExamStudents('${exam}', document.getElementById('classFilterExam').value)" class="clickable-span">${formatAmount(paidCount) || '০'}</span> জন শিক্ষার্থী। মোট সংগ্রহ: ${formatAmount(total) || '০'} টাকা।`; 
+        document.getElementById('nonPaidExamInfo').innerHTML = ` ${exam} (${year}) ফি দেয়নি মোট ${formatAmount(nonPaid.length) || '০'} জন শিক্ষার্থী।`; 
+    }
+
+    function toggleNonPaidDetails() { const monthlyTable = document.getElementById('nonPaidDetailsTable'); const monthlyCloseBtn = document.getElementById('closeNonPaidDetailsBtn'); const examTable = document.querySelector('.non-paid-exam-details-table'); const examCloseBtn = document.getElementById('closeNonPaidExamDetailsBtn'); const wasActive = monthlyTable.classList.contains('active'); monthlyTable.classList.toggle('active'); if (!wasActive) { monthlyCloseBtn.style.display = 'block'; examTable.classList.remove('active'); examCloseBtn.style.display = 'none'; } else { monthlyCloseBtn.style.display = 'none'; } }
+    function toggleNonPaidExamDetails() { const monthlyTable = document.getElementById('nonPaidDetailsTable'); const monthlyCloseBtn = document.getElementById('closeNonPaidDetailsBtn'); const examTable = document.querySelector('.non-paid-exam-details-table'); const examCloseBtn = document.getElementById('closeNonPaidExamDetailsBtn'); const wasActive = examTable.classList.contains('active'); examTable.classList.toggle('active'); if (!wasActive) { examCloseBtn.style.display = 'block'; monthlyTable.classList.remove('active'); monthlyCloseBtn.style.display = 'none'; } else { examCloseBtn.style.display = 'none'; } }
+    function renderHistory() {
+        const historyBox = document.getElementById('historyBox');
+        const selectedYear = document.getElementById('yearFilterHistory').value;
+        const yearFilteredHistory = historyLog.filter(log => log.year == selectedYear);
+        
+        historyBox.innerHTML = yearFilteredHistory.slice(0, 50).map(log => {
+            const originalIndex = historyLog.findIndex(originalLog => originalLog.timestamp === log.timestamp && originalLog.serial === log.serial);
+            return log.entry.replace('>', ` data-index="${originalIndex}">`);
+        }).join('') || '<p>এই বছরে কোনো লেনদেন নেই।</p>';
+        
+        historyBox.querySelectorAll('.history-entry').forEach(el => {
+            let timer;
+            const index = el.dataset.index;
+            if (index === "-1") return; 
+            const start = () => timer = setTimeout(() => { if(confirm('লেনদেন ডিলিট করবেন?')) deleteHistoryEntry(index); }, 3000);
+            const end = () => clearTimeout(timer);
+            ['mousedown', 'touchstart'].forEach(e => el.addEventListener(e, start));
+            ['mouseup', 'mouseleave', 'touchend'].forEach(e => el.addEventListener(e, end));
+        });
+    }
+    function deleteHistoryEntry(index) { const log = historyLog[index]; if (!log || !log.serial || !log.year) { console.error("Cannot delete history: log is missing serial or year", log); return; } const paymentYear = log.year; log.paymentType.split(' + ').forEach(type => { const key = MONTHS.includes(type.split(' ')[0]) ? type.split(' ')[0] : type; if (paymentData[paymentYear]?.[key]?.[log.serial]) { delete paymentData[paymentYear][key][log.serial]; } }); historyLog.splice(index, 1); saveToFirebase(); }
+    function getFilteredStudents(classFilter) { const filteredStudents = []; const classesToProcess = classFilter ? [classFilter] : CLASS_ORDER; classesToProcess.forEach(className => { if (STUDENTS_BY_CLASS[className]) { const sortedStudents = STUDENTS_BY_CLASS[className].sort((a, b) => a.serial - b.serial); filteredStudents.push(...sortedStudents.map(s => ({...s, className}))); } }); return filteredStudents; }
+    function previewReport() { const reportType = document.getElementById('shareType').value; const classFilter = document.getElementById('shareClass').value; const reportPreviewSection = document.getElementById('reportPreviewSection'); const previewBtn = document.getElementById('previewBtn'); const year = new Date().getFullYear(); if (reportPreviewSection.style.display === 'block') { reportPreviewSection.style.display = 'none'; previewBtn.innerHTML = '<i class="fas fa-eye"></i> প্রিভিউ'; return; } if (!reportType) { return showAlert('error', 'ধরন নির্বাচন করুন', 'রিপোর্ট প্রিভিউ করার জন্য তথ্যের ধরন নির্বাচন করুন।'); } let shareText = ''; const processList = (key, title, isExam = false, students) => { const unpaid = [], paid = []; let totalCollection = 0; students.forEach(student => { const payment = paymentData[year]?.[key]?.[student.serial]; const contact = mobileData[student.serial] || '-'; const fatherName = student.father || '-'; if (payment) { paid.push(`› ${student.name}\n  পিতা: ${fatherName}\n  শ্রেণী: ${student.className}\n  পরিমাণ: ${formatAmount(payment.amount)} টাকা\n  তারিখ: ${payment.date}\n  যোগাযোগ: ${contact}`); totalCollection += payment.amount; } else { unpaid.push(`› ${student.name}\n  পিতা: ${fatherName}\n  শ্রেণী: ${student.className}\n  যোগাযোগ: ${contact}`); } }); shareText += `${title}\n--------------------------------\n`; shareText += `মোট আদায়: ${formatAmount(totalCollection) || '০'} টাকা\n\n`; shareText += `--- ${isExam ? 'ফি বকেয়া' : 'বেতন বকেয়া'} রয়েছে (${unpaid.length} জন) ---\n`; shareText += unpaid.length > 0 ? unpaid.join('\n\n') : `সকলের ${isExam ? 'ফি' : 'বেতন'} পরিশোধিত হয়েছে।`; shareText += `\n\n--- ${isExam ? 'ফি প্রদান' : 'বেতন প্রদান'} করেছেন (${paid.length} জন) ---\n`; shareText += paid.length > 0 ? paid.join('\n\n') : `এখনো কেউ ${isExam ? 'ফি' : 'বেতন'} দেয়নি।`; shareText += '\n\n'; }; if (reportType === 'মাসিক') { const month = document.getElementById('monthFilter').value; if (!month) return showAlert('error', 'মাস নির্বাচন করুন', 'মাসিক রিপোর্ট প্রিভিউ করার জন্য একটি মাস নির্বাচন করুন।'); processList(month, `${month} মাসের (${year}) বেতনের রিপোর্ট`, false, getFilteredStudents(classFilter)); } else if (reportType === 'পরীক্ষা') { const exam = document.getElementById('examFilter').value; if (!exam) return showAlert('error', 'পরীক্ষা নির্বাচন করুন', 'পরীক্ষার রিপোর্ট প্রিভিউ করার জন্য একটি পরীক্ষা নির্বাচন করুন।'); processList(exam, `${exam} (${year}) ফি রিপোর্ট`, true, getFilteredStudents(classFilter)); } else if (reportType === 'বাৎসরিক') { shareText = `বাৎসরিক বেতন রিপোর্ট (${year})\n================================\n`; (classFilter ? [classFilter] : CLASS_ORDER).forEach(className => { const students = getFilteredStudents(className); if (students.length > 0) { shareText += `\n\n### শ্রেণী: ${className}\n`; MONTHS.forEach(month => processList(month, `\n${month} মাসের রিপোর্ট`, false, students)); } }); } document.getElementById('reportPreview').value = shareText; reportPreviewSection.style.display = 'block'; previewBtn.innerHTML = '<i class="fas fa-eye-slash"></i> প্রিভিউ বন্ধ'; }
+    function copyReport() { const textarea = document.getElementById('reportPreview'); if (!textarea.value) { return showAlert('error', 'প্রিভিউ করুন', 'রিপোর্ট কপি করার জন্য প্রথমে প্রিভিউ করুন।'); } textarea.select(); textarea.setSelectionRange(0, 99999); try { if (document.execCommand('copy')) { showAlert('success', 'কপি সম্পন্ন', 'রিপোর্ট সফলভাবে কপি হয়েছে!'); } else { showAlert('error', 'কপি ব্যর্থ', 'কপি করতে সমস্যা হয়েছে।'); } } catch (err) { showAlert('error', 'কপি ব্যর্থ', 'কপি করতে সমস্যা হয়েছে।'); } }
+    function setupLogoutOnLongPress() { const copyBtn = document.getElementById('copyBtn'); let logoutTimer; const start = () => logoutTimer = setTimeout(logoutUser, 3000); const end = () => clearTimeout(logoutTimer); ['mousedown', 'touchstart'].forEach(e => copyBtn.addEventListener(e, start)); ['mouseup', 'mouseleave', 'touchend'].forEach(e => copyBtn.addEventListener(e, end)); }
+    function editFatherName(serial) { const studentInfo = getStudentBySerial(parseInt(serial)); if (!studentInfo) return; const newFatherName = prompt(`"${studentInfo.name}"-এর বাবার নাম পরিবর্তন করুন:`, studentInfo.father); if (newFatherName && newFatherName.trim() !== studentInfo.father) { const studentToUpdate = STUDENTS_BY_CLASS[studentInfo.className].find(s => s.serial === studentInfo.serial); if (studentToUpdate) { studentToUpdate.father = newFatherName.trim(); saveToFirebase(); showAlert('success', 'সফল', 'বাবার নাম সফলভাবে পরিবর্তন করা হয়েছে।'); searchByName(); } } }
+    function editMobileNumber(serial) { const currentNumber = mobileData[serial] || ''; const newMobileNumber = prompt('মোবাইল নম্বর পরিবর্তন করুন:', currentNumber); if (newMobileNumber !== null && newMobileNumber.trim() !== currentNumber) { const trimmedNumber = newMobileNumber.trim(); if (trimmedNumber) mobileData[serial] = trimmedNumber; else delete mobileData[serial]; saveToFirebase(); showAlert('success', 'সফল', 'মোবাইল নম্বর সফলভাবে আপডেট করা হয়েছে।'); if (document.getElementById('monthFilter').value) { renderNonPaidList(); renderPaidList(); } if (document.getElementById('examFilter').value) { renderNonPaidExamList(); } } }
+    function setupLongPressListeners() { const container = document.getElementById('mainContainer'); let pressTimer = null, longPressTriggered = false; const handlePressStart = (event) => { const target = event.target; longPressTriggered = false; if (pressTimer !== null) clearTimeout(pressTimer); let action = null, serial = null; if (target.classList.contains('editable-father')) { serial = target.dataset.serial; action = () => { longPressTriggered = true; editFatherName(serial); }; } else if (target.classList.contains('phone-icon')) { serial = target.dataset.serial; action = () => { longPressTriggered = true; editMobileNumber(serial); }; } if (action) pressTimer = setTimeout(action, 5000); }; const handlePressEnd = () => { if (pressTimer !== null) clearTimeout(pressTimer); pressTimer = null; }; const handleClick = (event) => { if (longPressTriggered) { if (event.target.classList.contains('phone-icon')) event.preventDefault(); longPressTriggered = false; } }; container.addEventListener('mousedown', handlePressStart); container.addEventListener('touchstart', handlePressStart); container.addEventListener('mouseup', handlePressEnd); container.addEventListener('touchend', handlePressEnd); container.addEventListener('mouseleave', handlePressEnd); container.addEventListener('click', handleClick, true); }
+    async function shareReceiptAsImage() { const receiptElement = document.getElementById('receiptBody'); if (!receiptElement) { showAlert('error', 'ত্রুটি', 'রশিদ খুঁজে পাওয়া যায়নি।'); return; } try { const canvas = await html2canvas(receiptElement, { scale: 2, useCORS: true }); const dataUrl = canvas.toDataURL('image/png'); if (window.Android && typeof window.Android.shareImage === 'function') { const base64Data = dataUrl.split(',')[1]; window.Android.shareImage(base64Data); } else if (navigator.share) { const response = await fetch(dataUrl); const blob = await response.blob(); const file = new File([blob], 'receipt.png', { type: 'image/png' }); await navigator.share({ title: 'আল ফাতাহ ক্যাডেট মাদ্রাসা - রশিদ', files: [file] }); } else { showAlert('error', 'শেয়ার সমর্থিত নয়', 'শেয়ার করার জন্য অ্যাপ বা ব্রাউজারটি সঠিকভাবে কনফিগার করা নেই।'); } } catch (err) { if (err.name !== 'AbortError') { showAlert('error', 'শেয়ার ব্যর্থ', 'ছবি শেয়ার করার সময় একটি সমস্যা হয়েছে।'); } } }
+    async function shareReceiptToWhatsApp() { if (!currentReceiptInfo || !currentReceiptInfo.serial) { return showAlert('error', 'ত্রুটি', 'ছাত্রের তথ্য পাওয়া যায়নি। রশিদটি বন্ধ করে আবার খুলুন।'); } const phoneNumber = mobileData[currentReceiptInfo.serial]; if (!phoneNumber) { return showAlert('error', 'নম্বর নেই', 'এই ছাত্রের মোবাইল নম্বর সেভ করা নেই।'); } const serialNumber = document.getElementById('receiptSerial').textContent; const studentName = document.getElementById('receiptStudentName').textContent; const className = document.getElementById('receiptClass').textContent; const date = document.getElementById('receiptDate').textContent; const monthDesc = document.getElementById('receiptDescMonth').textContent; const monthAmount = document.getElementById('receiptAmountMonth').textContent; const examDesc = document.getElementById('receiptDescExam').textContent; const examAmount = document.getElementById('receiptAmountExam').textContent; const totalAmount = document.getElementById('receiptTotal').textContent; let message = `আসসালামু আলাইকুম।\n\n`; message += `*আল ফাতাহ ক্যাডেট মাদ্রাসা*\n`; message += `--------------------------------\n`; message += `বেতন আদায়ের রশিদ\n\n`; message += `*ক্রমিক নং:* ${serialNumber}\n`; message += `*ছাত্র/ছাত্রীর নাম:* ${studentName}\n`; message += `*শ্রেণী:* ${className}\n`; message += `*তারিখ:* ${date}\n\n`; message += `*বিবরণ:*\n`; if (monthAmount) { message += ` - ${monthDesc}: ${monthAmount} টাকা\n`; } if (examAmount) { message += ` - ${examDesc}: ${examAmount} টাকা\n`; } message += `--------------------------------\n`; message += `*সর্বমোট = ${totalAmount} টাকা*\n\n`; message += `*ধন্যবাদ* \n\n আল্লাহ আপনার উপর রহমত ও বরকত দান করুন। আপনার *বেতন/ফি* মাদ্রাসার উন্নয়নে সহায়ক। অনুগ্রহ   করে প্রত্যেক মাসে সময়মতো  পরিশোধ করুন।`; const cleanPhoneNumber = phoneNumber.replace(/[^0-9]/g, ''); const whatsappNumber = cleanPhoneNumber.startsWith('88') ? cleanPhoneNumber : `88${cleanPhoneNumber}`; const encodedMessage = encodeURIComponent(message); const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`; window.open(whatsappUrl, '_blank'); }
+
+    // --- Promotion System Functions ---
+    function openPromotionModal() {
+        document.getElementById('promotionStep1').style.display = 'block';
+        document.getElementById('promotionStep2').style.display = 'none';
+        document.getElementById('promotionStep3').style.display = 'none';
+        populateSelectWithOptions('promotionFromClass', CLASS_ORDER, 'শ্রেণী নির্বাচন করুন');
+        document.getElementById('promotionModal').style.display = 'flex';
+    }
+
+    function loadStudentsForPromotion() {
+        const fromClass = document.getElementById('promotionFromClass').value;
+        if (!fromClass) {
+            return showAlert('error', 'শ্রেণী নির্বাচন করুন', 'অনুগ্রহ করে একটি শ্রেণী নির্বাচন করুন।');
+        }
+        const students = STUDENTS_BY_CLASS[fromClass] || [];
+        students.sort((a,b) => a.serial - b.serial);
+        const tableBody = document.querySelector('#promotionStudentTable tbody');
+        tableBody.innerHTML = '';
+        if (students.length === 0) {
+            tableBody.innerHTML = '<tr><td colspan="3">এই শ্রেণীতে কোনো ছাত্র পাওয়া যায়নি।</td></tr>';
+        } else {
+            students.forEach(student => {
+                const row = `
+                    <tr>
+                        <td>${student.serial}</td>
+                        <td>${student.name}</td>
+                        <td>
+                            <select class="promotion-action" data-serial="${student.serial}">
+                                <option value="promote">প্রমোশন দিন</option>
+                                <option value="retain" selected>একই ক্লাসে রাখুন</option>
+                                <option value="remove">স্নাতক/বাতিল করুন</option>
+                            </select>
+                        </td>
+                    </tr>
+                `;
+                tableBody.innerHTML += row;
+            });
+        }
+        
+        document.getElementById('promotionStep2Title').textContent = `শ্রেণী: ${fromClass} - ছাত্রদের করণীয় নির্ধারণ করুন`;
+        document.getElementById('promotionStep1').style.display = 'none';
+        document.getElementById('promotionStep2').style.display = 'block';
+
+        const promotionToClassSelect = document.getElementById('promotionToClass');
+        const nextClassIndex = CLASS_ORDER.indexOf(fromClass) + 1;
+        const nextClass = (nextClassIndex < CLASS_ORDER.length) ? CLASS_ORDER[nextClassIndex] : '';
+        populateSelectWithOptions('promotionToClass', CLASS_ORDER.filter(c => c !== fromClass), 'নতুন শ্রেণী নির্বাচন');
+        if (nextClass) {
+            promotionToClassSelect.value = nextClass;
+        }
+
+        document.querySelectorAll('.promotion-action').forEach(select => {
+            select.onchange = updateToClassVisibility;
+        });
+        updateToClassVisibility();
+    }
+
+    function applyBulkAction() {
+        const action = document.getElementById('promotionSetAllAction').value;
+        document.querySelectorAll('#promotionStudentTable .promotion-action').forEach(select => {
+            select.value = action;
+        });
+        updateToClassVisibility();
+    }
+
+    function updateToClassVisibility() {
+        let isAnyPromote = false;
+        document.querySelectorAll('.promotion-action').forEach(select => {
+            if (select.value === 'promote') {
+                isAnyPromote = true;
+            }
+        });
+        document.getElementById('promotionToClassContainer').style.display = isAnyPromote ? 'block' : 'none';
+    }
+
+    function reviewPromotion() {
+        const fromClass = document.getElementById('promotionFromClass').value;
+        const toClass = document.getElementById('promotionToClass').value;
+        const actions = [];
+        let needsToClass = false;
+
+        document.querySelectorAll('.promotion-action').forEach(select => {
+            const serial = select.dataset.serial;
+            const action = select.value;
+            actions.push({ serial, action });
+            if (action === 'promote') needsToClass = true;
+        });
+
+        if (needsToClass && !toClass) {
+            return showAlert('error', 'নতুন শ্রেণী নির্বাচন করুন', 'যাদের প্রমোশন দেওয়া হবে, তাদের জন্য একটি নতুন শ্রেণী নির্বাচন করা আবশ্যক।');
+        }
+
+        promotionPlan = { fromClass, toClass, actions };
+
+        const summaryDiv = document.getElementById('promotionSummary');
+        let summaryHTML = '';
+        const promoteCount = actions.filter(a => a.action === 'promote').length;
+        const retainCount = actions.filter(a => a.action === 'retain').length;
+        const removeCount = actions.filter(a => a.action === 'remove').length;
+
+        if (promoteCount > 0) {
+            summaryHTML += `<p class="promote"><strong>${promoteCount}</strong> জন ছাত্রকে <strong>"${fromClass}"</strong> থেকে <strong>"${toClass}"</strong> শ্রেণীতে প্রমোশন দেওয়া হবে।</p>`;
+        }
+        if (retainCount > 0) {
+            summaryHTML += `<p class="retain"><strong>${retainCount}</strong> জন ছাত্র <strong>"${fromClass}"</strong> শ্রেণীতেই থেকে যাবে।</p>`;
+        }
+        if (removeCount > 0) {
+            summaryHTML += `<p class="remove"><strong>${removeCount}</strong> জন ছাত্রকে তালিকা থেকে মুছে ফেলা হবে।</p>`;
+        }
+        summaryDiv.innerHTML = summaryHTML || '<p>কোনো পরিবর্তন নির্বাচন করা হয়নি।</p>';
+
+        document.getElementById('promotionStep2').style.display = 'none';
+        document.getElementById('promotionStep3').style.display = 'block';
+    }
+
+    function executePromotion() {
+        if (!confirm('আপনি কি নিশ্চিতভাবে এই পরিবর্তনগুলো সংরক্ষণ করতে চান? এই প্রক্রিয়াটি সম্পন্ন হলে আর পূর্বাবস্থায় ফেরত আনা যাবে না।')) {
+            return;
+        }
+
+        showLoading(true);
+        let updatedStudents = JSON.parse(JSON.stringify(STUDENTS_BY_CLASS));
+        const { fromClass, toClass, actions } = promotionPlan;
+
+        const studentsToProcess = [...(updatedStudents[fromClass] || [])];
+        let retainedStudents = [];
+        
+        actions.forEach(({ serial, action }) => {
+            const studentIndex = studentsToProcess.findIndex(s => s.serial == serial);
+            if (studentIndex === -1) return;
+
+            const [student] = studentsToProcess.splice(studentIndex, 1);
+
+            if (action === 'promote') {
+                if (!updatedStudents[toClass]) updatedStudents[toClass] = [];
+                updatedStudents[toClass].push(student);
+            } else if (action === 'retain') {
+                retainedStudents.push(student);
+            } else if (action === 'remove') {
+                database.ref('alumni/' + student.serial).set({...student, graduatedFrom: fromClass, date: new Date().toISOString()});
+            }
+        });
+
+        updatedStudents[fromClass] = retainedStudents;
+        STUDENTS_BY_CLASS = updatedStudents;
+
+        saveToFirebase();
+
+        setTimeout(() => {
+            showLoading(false);
+            closeModal('promotionModal');
+            showAlert('success', 'প্রক্রিয়া সম্পন্ন', 'ছাত্রদের প্রমোশন প্রক্রিয়া সফলভাবে সম্পন্ন হয়েছে।');
+            populateClasses();
+            populateStudents();
+        }, 2000); 
+    }
+    
+    function showBackdateOptions() {
+        if (!selectedStudentSerial) {
+            showAlert('error', 'ছাত্র নির্বাচন করুন', 'বিগত বছরের পেমেন্ট করার জন্য প্রথমে একজন ছাত্র নির্বাচন করুন।');
+            return;
+        }
+        
+        const backdateContainer = document.getElementById('backdateContainer');
+        const backdateSelect = document.getElementById('backdateYearSelect');
+        const currentYear = new Date().getFullYear();
+        let startYear = new Date().getFullYear();
+
+        if (selectedStudentJoinDate) {
+            const dateParts = selectedStudentJoinDate.split('/');
+             if (dateParts.length === 3) {
+                const bengaliYear = dateParts[2];
+                const englishYearString = bengaliYear.replace(/[০-৯]/g, d => '০১২৩৪৫৬৭৮৯'.indexOf(d));
+                const joinYear = parseInt(englishYearString, 10);
+                if (!isNaN(joinYear)) {
+                    startYear = joinYear;
+                }
+            }
+        }
+        
+        backdateSelect.innerHTML = '<option value="">বর্তমান বছর</option>';
+        for (let year = currentYear; year >= startYear; year--) {
+            backdateSelect.innerHTML += `<option value="${year}">${year}</option>`;
+        }
+        
+        backdateContainer.style.display = 'block';
+    }
+
+    window.onload = () => {
+        populateMonths();
+        populateExams();
+        populateYearFilter();
+        setupLogoutOnLongPress();
+        setupLongPressListeners();
+        
+        const submitBtn = document.getElementById('submitPaymentBtn');
+        let submitPressTimer = null;
+        let longPressTriggered = false;
+
+        const startPress = () => {
+            longPressTriggered = false;
+            submitPressTimer = setTimeout(() => {
+                longPressTriggered = true;
+                showBackdateOptions();
+            }, 2000); 
+        };
+
+        const handleRelease = () => {
+            clearTimeout(submitPressTimer);
+            if (!longPressTriggered) {
+                submitPayment();
+            }
+        };
+
+        const cancelPress = () => {
+            clearTimeout(submitPressTimer);
+        };
+
+        submitBtn.addEventListener('mousedown', startPress);
+        submitBtn.addEventListener('touchstart', startPress);
+        submitBtn.addEventListener('mouseup', handleRelease);
+        submitBtn.addEventListener('touchend', handleRelease);
+        submitBtn.addEventListener('mouseleave', cancelPress);
+
+        document.getElementById('examFilter').onchange = renderNonPaidExamList;
+        const setupAmountSync = (selectId, inputId) => { const select = document.getElementById(selectId); const input = document.getElementById(inputId); select.addEventListener('change', () => { if (select.value) input.value = select.value; }); input.addEventListener('input', () => { if (input.value) select.value = ""; }); };
+        setupAmountSync('amountSelect', 'amountInput');
+        setupAmountSync('examAmountSelect', 'examAmountInput');
+        
+        ['receiptModal', 'paidExamModal', 'addStudentModal', 'customAlertModal', 'paidMonthModal', 'promotionModal'].forEach(modalId => {
+            const modal = document.getElementById(modalId);
+            if(modal) {
+                modal.addEventListener('click', function(event) {
+                    if (event.target.id === modalId) {
+                        closeModal(modalId);
+                    }
+                });
+            }
+        });
+    };
+</script>
+</body>
+</html>

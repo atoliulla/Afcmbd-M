@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>আল-ফাতাহ ক্যাডেট মাদ্রাসা - এডমিন শিক্ষার্থী যোগ ফর্ম</title>
+    <style>
+        /* Your existing CSS styles remain unchanged */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap');
+        :root { --primary-color: #3b82f6; --secondary-color: #1e40af; --accent-color: #f59e0b; --success-color: #10b981; --error-color: #ef4444; --light-bg: #f9fafb; --border-color: #d1d5db; --text-color: #111827; --light-text: #ffffff; --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.07); --border-radius: 8px; --primary-rgb: 59, 130, 246; --dark-blue: #1e3a8a; --pink-accent: #ff69b4; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Noto Sans Bengali', sans-serif; background-color: #e9ecef; padding: 20px; font-size: 15px; color: var(--text-color); line-height: 1.6; }
+        .form-container { max-width: 800px; margin: 0 auto; background-color: var(--light-text); border-radius: var(--border-radius); overflow: hidden; box-shadow: var(--card-shadow); border: 1px solid var(--border-color); }
+        .header { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); color: var(--light-text); padding: 15px; text-align: center; }
+        .bismillah { font-family: 'Arial', serif; font-size: 16px; color: #ffffff; margin-bottom: 10px; }
+        .logo { width: 60px; height: 60px; margin: 0 auto 10px; background: var(--light-text); padding: 3px; border-radius: 50%; border: 2px solid #ffd700; }
+        .logo img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+        .header-text h1 { font-size: 20px; margin-bottom: 2px; font-weight: 700; color: #ffffff; }
+        .header-text h2 { font-size: 18px; font-weight: 500; opacity: 0.95; margin-bottom: 3px; color: #ffffff; }
+        .header-text p { font-size: 11px; opacity: 0.9; color: #ffffff; }
+        .sub-header { padding: 12px 20px; background-color: var(--primary-color); color: var(--light-text); text-align: center; font-size: 18px; font-weight: 600; border-bottom: 2px solid var(--pink-accent); }
+        .main-form { padding: 25px; animation: fadeIn 0.8s ease-out; background: linear-gradient(135deg, #ffffff 70%, rgba(255, 105, 180, 0.1) 100%); }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .form-top-section { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 25px; gap: 20px; }
+        .form-meta { display: flex; flex-direction: column; gap: 15px; flex-grow: 1; }
+        .form-meta-item { display: flex; align-items: center; gap: 8px; }
+        .form-meta-item label { font-weight: 500; flex-shrink: 0; color: var(--dark-blue); background: linear-gradient(145deg, #e6f3ff, #ffffff); padding: 4px 8px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); }
+        .form-meta-item input { width: 100%; padding: 8px 10px; border: 1px solid var(--border-color); border-radius: 6px; background: rgba(255, 105, 180, 0.1); }
+        .photo-box { width: 110px; height: 130px; border: 3px solid var(--pink-accent); background-color: #e9ecef; color: #6c757d; display: flex; justify-content: center; align-items: center; font-weight: 600; border-radius: var(--border-radius); font-size: 14px; text-align: center; padding: 5px; flex-shrink: 0; background-size: cover; background-position: center; cursor: pointer; transition: transform 0.2s ease-in-out; }
+        .photo-box:hover { transform: scale(1.05); }
+        .form-title-box { font-size: 20px; font-weight: 700; padding: 12px; background-color: var(--light-bg); color: var(--pink-accent); border-radius: var(--border-radius); text-align: center; margin: 0 0 25px 0; border: 1px solid var(--pink-accent); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); }
+        fieldset { border: 1px solid var(--border-color); border-radius: var(--border-radius); padding: 20px; margin-bottom: 20px; position: relative; background: #ffffff; transition: all 0.2s ease-in-out; }
+        fieldset:hover { box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); }
+        fieldset:disabled { background-color: #f5f5f5; opacity: 0.7; }
+        legend { font-size: 16px; font-weight: 600; color: var(--dark-blue); padding: 0 10px; margin-left: 10px; background: linear-gradient(145deg, #e6f3ff, #ffffff); border-radius: 4px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); }
+        .form-grid { display: grid; grid-template-columns: 1fr; gap: 18px; }
+        @media (min-width: 600px) { .form-grid { grid-template-columns: repeat(2, 1fr); } .grid-col-span-2 { grid-column: span 2; } }
+        .form-group { display: flex; flex-direction: column; gap: 6px; }
+        .form-group label { font-weight: 500; color: var(--dark-blue); background: linear-gradient(145deg, #e6f3ff, #ffffff); padding: 4px 8px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); transition: transform 0.2s ease-in-out; }
+        .form-group label:hover { transform: translateY(-2px); }
+        .form-group-icon { position: relative; }
+        .form-group-icon .input-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: #999; }
+        .form-group-icon input { padding-left: 38px; }
+        input, select { width: 100%; padding: 12px; border: 1px solid var(--border-color); border-radius: 6px; font-family: 'Noto Sans Bengali', sans-serif; font-size: 15px; transition: all 0.2s ease-in-out; background: rgba(255, 105, 180, 0.1); }
+        input[type="file"] { display: none; }
+        .file-upload { position: relative; width: 100%; padding: 15px; border: 2px dashed var(--pink-accent); border-radius: 10px; background: linear-gradient(135deg, #ffffff, rgba(255, 105, 180, 0.1)); text-align: center; cursor: pointer; transition: all 0.3s ease; font-weight: 600; color: var(--dark-blue); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+        .file-upload:hover { background: linear-gradient(135deg, #ffffff, rgba(255, 105, 180, 0.2)); transform: scale(1.02); box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15); }
+        .file-upload label { display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; font-size: 16px; color: var(--dark-blue); background: none; padding: 0; margin: 0; box-shadow: none; }
+        .file-upload input[type="file"] { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+        .file-upload.uploaded::after { content: "✓"; position: absolute; top: 10px; right: 10px; background-color: var(--primary-color); color: white; width: 20px; height: 20px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; }
+        input:focus, select:focus { outline: none; border-color: var(--pink-accent); box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.2); }
+        input:disabled, select:disabled { background-color: #e9ecef; cursor: not-allowed; }
+        .checkbox-group { display: flex; align-items: center; gap: 8px; padding: 5px 0; cursor: pointer; }
+        .checkbox-group label { font-weight: 500; color: var(--dark-blue); background: linear-gradient(145deg, #e6f3ff, #ffffff); padding: 4px 8px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); }
+        .checkbox-group input { width: 16px; height: 16px; }
+        .radio-group-container { display: flex; gap: 25px; }
+        .radio-group { display: flex; align-items: center; gap: 8px; }
+        .radio-group label { font-weight: 500; color: var(--dark-blue); background: linear-gradient(145deg, #e6f3ff, #ffffff); padding: 4px 8px; border-radius: 4px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); }
+        .radio-group input { width: 18px; height: 18px; }
+        #officeUseSection { background-color: #fffbe6; border-color: #ffe58f; }
+        #officeUseSection legend { color: #d46b08; }
+        .button-group { display: flex; gap: 15px; margin-top: 15px; }
+        .btn { width: 100%; padding: 15px; color: var(--light-text); border: none; border-radius: 6px; font-size: 18px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; display: flex; justify-content: center; align-items: center; gap: 10px; }
+        .btn-submit { background: linear-gradient(135deg, var(--success-color), #059669); }
+        .btn-submit:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(16, 185, 129, 0.3); }
+        .btn-submit:disabled { background: #bdc3c7; cursor: wait; }
+        .btn-print { background: var(--pink-accent); }
+        .spinner { width: 20px; height: 20px; border: 3px solid rgba(255, 255, 255, 0.3); border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .signature-section { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 50px; }
+        .signature-box { border-top: 2px dotted var(--pink-accent); padding-top: 10px; text-align: center; font-weight: 600; color: var(--dark-blue); }
+        .modal { border: 1px solid var(--border-color); border-radius: var(--border-radius); box-shadow: var(--card-shadow); padding: 25px; max-width: 450px; text-align: center; background: #ffffff; }
+        .modal::backdrop { background-color: rgba(0, 0, 0, 0.5); }
+        .modal h3 { margin-bottom: 15px; color: var(--pink-accent); font-weight: 600; }
+        .modal p { margin-bottom: 8px; text-align: left; }
+        .modal p strong { color: var(--text-color); }
+        .modal-actions { margin-top: 20px; display: flex; justify-content: flex-end; gap: 10px; }
+        .modal-actions button { padding: 10px 20px; border-radius: 5px; border: none; font-weight: 600; cursor: pointer; }
+        #confirmBtn { background-color: var(--success-color); color: white; }
+        #cancelBtn { background-color: var(--light-bg); border: 1px solid var(--border-color); }
+        .toast { position: fixed; top: 20px; right: 20px; padding: 15px 20px; border-radius: 6px; color: white; font-weight: 500; z-index: 9999; opacity: 0; transform: translateY(-20px); transition: opacity 0.3s, transform 0.3s; }
+        .toast.show { opacity: 1; transform: translateY(0); }
+        .toast.success { background-color: var(--success-color); }
+        .toast.error { background-color: var(--error-color); }
+        .form-group.error input, .form-group.error select { border-color: var(--error-color); }
+        .error-message { color: var(--error-color); font-size: 13px; margin-top: 2px; display: none; }
+        .form-group.error .error-message { display: block; }
+        .error-summary { background-color: rgba(239, 68, 68, 0.1); border: 1px solid var(--error-color); border-radius: 8px; padding: 15px; margin-bottom: 20px; display: none; }
+        .error-summary h4 { color: var(--error-color); margin-bottom: 10px; }
+        .error-summary ul { list-style-type: none; }
+        .error-summary li { margin-bottom: 5px; cursor: pointer; color: var(--dark-blue); text-decoration: underline; }
+        .error-summary li:hover { color: var(--primary-color); }
+        @media print { body { padding: 0; background: none; } .form-container { box-shadow: none; border: none; max-width: 100%; } .header, .button-group, .toast, .sub-header { display: none; } .photo-box { border: 2px solid #333; } input, select { border: 1px solid #ccc !important; box-shadow: none !important; } fieldset { page-break-inside: avoid; } .main-form { padding: 0; } .error-summary { display: none; } }
+    </style>
+</head>
+<body>
+    <main class="form-container">
+        <header class="header">
+            <div class="logo"><img src="https://i.ibb.co.com/FLXtN64D/20241102-181801.jpg" alt="মাদ্রাসা লোগো"></div>
+            <div class="header-content">
+                <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                <div class="header-text"><h1>আল-ফাতাহ ক্যাডেট মাদ্রাসা</h1><h2>Al-Fatah Cadet Madrasha</h2><p>কানিকাটা রোড, নীলগঞ্জ মোড় সংলগ্ন, কিশোরগঞ্জ সদর।</p></div>
+            </div>
+        </header>
+        <section class="sub-header">স্থাপিত: ২০১৯ খ্রিস্টাব্দ</section>
+
+        <form class="main-form" id="adminStudentForm" novalidate>
+            <div id="errorSummary" class="error-summary"><h4>নিম্নলিখিত ক্ষেত্রগুলো পূরণ করুন:</h4><ul id="errorList"></ul></div>
+            <div class="form-top-section">
+                <div class="form-meta">
+                    <div class="form-meta-item"><label for="formDate">তারিখ:</label><input type="date" id="formDate"></div>
+                    <div class="form-meta-item"><label for="formNumber">ফরম/কোড নং:</label><input type="text" id="formNumber" placeholder="লোড হচ্ছে..." readonly></div>
+                </div>
+                <label for="studentPhotoFile" class="photo-box" id="photoBoxPreview">শিক্ষার্থীর <br> ছবি</label>
+                <input type="file" id="studentPhotoFile" accept="image/*" style="display: none;">
+            </div>
+
+            <h2 class="form-title-box">এডমিন শিক্ষার্থী যোগ ফর্ম</h2>
+
+            <fieldset><legend>শিক্ষার্থীর প্রাথমিক তথ্য</legend><div class="form-grid"><div class="form-group grid-col-span-2 form-group-icon"><span class="input-icon">👤</span><input type="text" id="studentName" required placeholder="ছাত্র/ছাত্রীর নাম (বাংলায়)"><div class="error-message">অনুগ্রহ করে শিক্ষার্থীর নাম লিখুন।</div></div><div class="form-group"><label for="fatherName">পিতার নাম:</label><input type="text" id="fatherName" required><div class="error-message">অনুগ্রহ করে পিতার নাম লিখুন।</div></div><div class="form-group"><label for="motherName">মাতার নাম:</label><input type="text" id="motherName" required><div class="error-message">অনুগ্রহ করে মাতার নাম লিখুন।</div></div><div class="form-group"><label for="dob">জন্ম তারিখ:</label><input type="date" id="dob" required><div class="error-message">অনুগ্রহ করে জন্ম তারিখ দিন।</div></div><div class="form-group"><label for="nationality">জাতীয়তা:</label><input type="text" id="nationality" value="বাংলাদেশী" readonly></div></div></fieldset>
+            <fieldset><legend>বর্তমান ঠিকানা</legend><div class="form-grid"><div class="form-group"><label for="currentVillage">গ্রাম:</label><input type="text" id="currentVillage" required><div class="error-message">গ্রামের নাম লিখুন।</div></div><div class="form-group"><label for="currentPostOffice">ডাকঘর:</label><input type="text" id="currentPostOffice" required><div class="error-message">ডাকঘরের নাম লিখুন।</div></div><div class="form-group"><label for="currentUpazila">উপজেলা:</label><input type="text" id="currentUpazila" required><div class="error-message">উপজেলার নাম লিখুন।</div></div><div class="form-group"><label for="currentDistrict">জেলা:</label><input type="text" id="currentDistrict" required><div class="error-message">জেলার নাম লিখুন।</div></div></div></fieldset>
+            <div class="checkbox-group" style="margin-bottom: 20px;"><input type="checkbox" id="copyAddress"><label for="copyAddress">স্থায়ী ঠিকানা ও বর্তমান ঠিকানা একই হলে টিক দিন</label></div>
+            <fieldset id="permanentAddressSection"><legend>স্থায়ী ঠিকানা</legend><div class="form-grid"><div class="form-group"><label for="permanentVillage">গ্রাম:</label><input type="text" id="permanentVillage" required><div class="error-message">গ্রামের নাম লিখুন।</div></div><div class="form-group"><label for="permanentPostOffice">ডাকঘর:</label><input type="text" id="permanentPostOffice" required><div class="error-message">ডাকঘরের নাম লিখুন।</div></div><div class="form-group"><label for="permanentUpazila">উপজেলা:</label><input type="text" id="permanentUpazila" required><div class="error-message">উপজেলার নাম লিখুন।</div></div><div class="form-group"><label for="permanentDistrict">জেলা:</label><input type="text" id="permanentDistrict" required><div class="error-message">জেলার নাম লিখুন।</div></div></div></fieldset>
+            <fieldset><legend>একাডেমিক তথ্য</legend><div class="form-grid"><div class="form-group"><label for="previousClass">পূর্বে যে শ্রেণিতে পড়ত:</label><input type="text" id="previousClass"></div><div class="form-group"><label for="admissionClass">শ্রেণি:</label><select id="admissionClass" required><option value="">-- নির্বাচন করুন --</option><option value="প্রি-প্লে">প্রি-প্লে</option><option value="প্লে">প্লে</option><option value="নার্সারি">নার্সারি</option><option value="প্রথম শ্রেণী">প্রথম শ্রেণী</option><option value="দ্বিতীয় শ্রেণী">দ্বিতীয় শ্রেণী</option><option value="তৃতীয় শ্রেণী">তৃতীয় শ্রেণী</option><option value="চতুর্থ শ্রেণী">চতুর্থ শ্রেণী</option><option value="পঞ্চম শ্রেণী">পঞ্চম শ্রেণী</option><option value="ষষ্ঠ শ্রেণী">ষষ্ঠ শ্রেণী</option><option value="সপ্তম শ্রেণী">সপ্তম শ্রেণী</option><option value="অষ্টম শ্রেণী">অষ্টম শ্রেণী</option><option value="নবম শ্রেণী">নবম শ্রেণী</option><option value="দশম শ্রেণী">দশম শ্রেণী</option><option value="নূরানী বিভাগ">নূরানী বিভাগ</option><option value="নাজেরা বিভাগ">নাজেরা বিভাগ</option><option value="হিফজ বিভাগ">হিফজ বিভাগ</option></select><div class="error-message">অনুগ্রহ করে শ্রেণি নির্বাচন করুন।</div></div><div class="form-group grid-col-span-2"><label>শিক্ষার্থীর ধরণ:</label><div class="radio-group-container"><div class="radio-group"><input type="radio" name="student_type" id="resident" value="resident" required><label for="resident">আবাসিক</label></div><div class="radio-group"><input type="radio" name="student_type" id="non_resident" value="non_resident"><label for="non_resident">অনাবাসিক</label></div></div><div class="error-message" id="studentTypeError">অনুগ্রহ করে শিক্ষার্থীর ধরণ নির্বাচন করুন।</div></div></div></fieldset>
+            <fieldset><legend>অভিভাবকের তথ্য</legend><div class="form-grid"><div class="form-group"><label for="fatherOccupation">পিতার পেশা:</label><input type="text" id="fatherOccupation"></div><div class="form-group form-group-icon"><span class="input-icon">📞</span><input type="tel" id="fatherMobile" required placeholder="পিতার মোবাইল"><div class="error-message">অনুগ্রহ করে পিতার মোবাইল নম্বর দিন।</div></div><div class="form-group"><label for="motherOccupation">মাতার পেশা:</label><input type="text" id="motherOccupation"></div><div class="form-group form-group-icon"><span class="input-icon">📞</span><input type="tel" id="motherMobile" placeholder="মাতার মোবাইল"></div></div></fieldset>
+            <fieldset><legend>প্রয়োজনীয় ডকুমেন্ট আপলোড</legend><div class="form-grid"><div class="form-group"><label for="birthCertificateFile" class="file-upload"><span class="upload-icon">📄</span> শিক্ষার্থীর জন্ম নিবন্ধন (ঐচ্ছিক) <br>ফাইল আপলোড করুন<input type="file" id="birthCertificateFile" accept="image/*,.pdf"></label></div><div class="form-group"><label for="fatherNidFile" class="file-upload"><span class="upload-icon">📄</span> পিতার জাতীয় পরিচয়পত্র (ঐচ্ছিক) <br>ফাইল আপলোড করুন<input type="file" id="fatherNidFile" accept="image/*,.pdf"></label></div><div class="form-group"><label for="motherNidFile" class="file-upload"><span class="upload-icon">📄</span> মাতার জাতীয় পরিচয়পত্র (ঐচ্ছিক) <br>ফাইল আপলোড করুন<input type="file" id="motherNidFile" accept="image/*,.pdf"></label></div></div></fieldset>
+            <fieldset id="officeUseSection"><legend>শুধুমাত্র অফিসের জন্য</legend><div class="form-grid"><div class="form-group grid-col-span-2"><label for="monthlyFee">নির্ধারিত মাসিক বেতন (টাকায়):</label><input type="number" id="monthlyFee" placeholder="অফিস কর্তৃক পূরণীয়"></div></div></fieldset>
+            <div class="button-group"><button type="submit" class="btn btn-submit" id="submitBtn"><span class="btn-text">শিক্ষার্থী যোগ করুন</span></button><button type="button" class="btn btn-print" id="printBtn" onclick="window.print();">🖨️ ফর্ম প্রিন্ট করুন</button></div>
+            <div class="signature-section"><div class="signature-box">অভিভাবকের স্বাক্ষর</div><div class="signature-box">অধ্যক্ষের স্বাক্ষর</div></div>
+        </form>
+    </main>
+
+    <dialog id="confirmationModal" class="modal">
+        <h3>শিক্ষার্থী যোগ নিশ্চিত করুন</h3>
+        <img id="confirmPhoto" alt="ছাত্রের ছবি" style="display: none; max-width: 100px; height: auto; border-radius: 8px; margin: 0 auto 15px; border: 2px solid #eee;">
+        <div id="confirmationDetails"><p><strong>শিক্ষার্থীর নাম:</strong> <span id="confirmName"></span></p><p><strong>পিতার নাম:</strong> <span id="confirmFatherName"></span></p><p><strong>শ্রেণি:</strong> <span id="confirmClass"></span></p><p><strong>মাসিক বেতন:</strong> <span id="confirmFee"></span></p></div>
+        <div class="modal-actions"><button id="cancelBtn">ফিরে যান</button><button id="confirmBtn">নিশ্চিত করুন</button></div>
+    </dialog>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, push, set, serverTimestamp, get, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        const mainDataConfig = { apiKey: "AIzaSyAhrAlpME1n61fnA9y1Tmui4AUcmyi4oTY", authDomain: "sekendpoject-82176.firebaseapp.com", databaseURL: "https://sekendpoject-82176-default-rtdb.firebaseio.com", projectId: "sekendpoject-82176", storageBucket: "sekendpoject-82176.appspot.com", messagingSenderId: "576160441569", appId: "1:576160441569:web:4a6672566b7b7d6a3183a0", measurementId: "G-FLDXV9R6DW" };
+        const documentsConfig = { apiKey: "AIzaSyDfnAGMUeTKBOU0ZVgm34q7M_8eGHM5HaY", authDomain: "students-nid.firebaseapp.com", projectId: "students-nid", databaseURL: "https://students-nid-default-rtdb.firebaseio.com/", storageBucket: "students-nid.appspot.com", messagingSenderId: "583467279664", appId: "1:583467279664:web:a3feeabe45f53c6ddd94f5", measurementId: "G-KK3SS0JB6Y" };
+
+        const mainApp = initializeApp(mainDataConfig);
+        const documentsApp = initializeApp(documentsConfig, "documentsApp");
+        const db = getDatabase(mainApp);
+        const documentsDb = getDatabase(documentsApp);
+
+        const getEl = (id) => document.getElementById(id);
+        const form = getEl("adminStudentForm");
+        const submitBtn = getEl("submitBtn");
+        const modal = getEl("confirmationModal");
+        const confirmBtn = getEl("confirmBtn");
+        const cancelBtn = getEl("cancelBtn");
+        const copyAddressCheckbox = getEl('copyAddress');
+        const permanentAddressSection = getEl('permanentAddressSection');
+        const studentPhotoInput = getEl('studentPhotoFile');
+        const photoBoxPreview = getEl('photoBoxPreview');
+        const fileInputs = [getEl('birthCertificateFile'), getEl('fatherNidFile'), getEl('motherNidFile')];
+        const errorSummary = getEl('errorSummary');
+        const errorList = getEl('errorList');
+        
+        const workerScript = `self.onmessage=async e=>{let{id:o,file:t,options:a}=e.data;try{if(!t.type.startsWith("image/")){let e=(new FileReaderSync).readAsDataURL(t);return void self.postMessage({id:o,base64:e})}let n=await createImageBitmap(t),{width:r,height:s}=n,i=r,l=s;i>a.maxWidth&&(l=a.maxWidth/i*l,i=a.maxWidth);let d=new OffscreenCanvas(i,l),c=d.getContext("2d");c.drawImage(n,0,0,i,l);let p=await d.convertToBlob({type:"image/jpeg",quality:a.quality}),g=(new FileReaderSync).readAsDataURL(p);self.postMessage({id:o,base64:g})}catch(e){self.postMessage({id:o,error:e.message})}};`;
+        const workerBlob = new Blob([workerScript], { type: 'application/javascript' });
+        const workerUrl = URL.createObjectURL(workerBlob);
+        const imageWorker = new Worker(workerUrl);
+        let compressionJobs = {};
+        imageWorker.onmessage = (event) => { const { id, base64, error } = event.data; if (compressionJobs[id]) { if (error) { compressionJobs[id].reject(new Error(error)); } else { compressionJobs[id].resolve(base64); } delete compressionJobs[id]; } };
+        const processFileWithWorker = (file, options) => { return new Promise((resolve, reject) => { const id = Date.now() + Math.random(); compressionJobs[id] = { resolve, reject }; imageWorker.postMessage({ id, file, options }); }); };
+        studentPhotoInput.addEventListener('change', (event) => { const file = event.target.files[0]; if (file) { const reader = new FileReader(); reader.onload = (e) => { photoBoxPreview.style.backgroundImage = `url(${e.target.result})`; photoBoxPreview.textContent = ''; }; reader.readAsDataURL(file); } });
+        fileInputs.forEach(input => { const uploadBox = input.parentElement; input.addEventListener('change', (event) => { if (event.target.files.length > 0) { uploadBox.classList.add('uploaded'); } else { uploadBox.classList.remove('uploaded'); } }); });
+        const showToast = (message, type = 'success') => { const toast = document.createElement('div'); toast.className = `toast ${type} show`; toast.textContent = message; document.body.appendChild(toast); setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 300); }, 4000); };
+        const showError = (input) => { const formGroup = input.closest('.form-group'); if (formGroup) formGroup.classList.add('error'); };
+        const clearError = (input) => { const formGroup = input.closest('.form-group'); if (formGroup) formGroup.classList.remove('error'); };
+        const validateForm = () => { let isValid = true; const errors = []; document.querySelectorAll('#adminStudentForm [required]').forEach(input => { clearError(input); if (input.type === 'radio') { const radioGroup = document.getElementsByName(input.name); const errorContainer = input.closest('.form-group'); if (![...radioGroup].some(r => r.checked)) { isValid = false; errorContainer.classList.add('error'); getEl('studentTypeError').style.display = 'block'; errors.push({ field: 'শিক্ষার্থীর ধরণ', element: errorContainer }); } else { errorContainer.classList.remove('error'); getEl('studentTypeError').style.display = 'none'; } } else if (!input.value.trim()) { isValid = false; showError(input); const label = input.closest('.form-group')?.querySelector('label')?.textContent.replace(':', '') || input.placeholder; errors.push({ field: label, element: input }); } }); if (errors.length > 0) { showErrorSummary(errors); } else { errorSummary.style.display = 'none'; } return isValid; };
+        const showErrorSummary = (errors) => { errorList.innerHTML = ''; const uniqueErrors = [...new Map(errors.map(item => [item.field, item])).values()]; uniqueErrors.forEach(error => { const li = document.createElement('li'); li.textContent = `${error.field}`; li.addEventListener('click', () => { error.element.scrollIntoView({ behavior: 'smooth', block: 'center' }); error.element.focus(); }); errorList.appendChild(li); }); errorSummary.style.display = 'block'; errorSummary.scrollIntoView({ behavior: 'smooth' }); };
+        const getNextStudentId = async () => { const counterRef = ref(db, 'counters/studentId'); let newId; try { const { committed, snapshot } = await runTransaction(counterRef, (currentData) => { if (currentData === null) { return 1; } return currentData + 1; }); if (committed) { newId = snapshot.val(); } else { throw new Error("Transaction not committed."); } } catch (error) { console.error("Transaction failed: ", error); showToast("ফরম নং তৈরি করা সম্ভব হয়নি।", 'error'); return "ত্রুটি"; } return newId; };
+        const setUniqueFormNumber = async () => { getEl('formNumber').value = "লোড হচ্ছে..."; const newId = await getNextStudentId(); getEl('formNumber').value = String(newId); };
+        const uploadStudentPhoto = async () => { const photoInput = getEl('studentPhotoFile'); if (photoInput.files.length > 0) { try { const file = photoInput.files[0]; return await processFileWithWorker(file, { maxWidth: 300, quality: 0.7 }); } catch (error) { console.error("Failed to process student photo:", error); showToast("শিক্ষার্থীর ছবি প্রক্রিয়াকরণে সমস্যা হয়েছে।", 'error'); return null; } } return null; };
+
+        // ## START: CORRECTED CODE ##
+        const uploadDocuments = async (formNumber) => {
+            const fileMap = [
+                { id: 'birthCertificateFile', type: 'student_birth_certificate' },
+                { id: 'fatherNidFile', type: 'father_nid' },
+                { id: 'motherNidFile', type: 'mother_nid' }
+            ];
+            const uploadPromises = fileMap.map(item => {
+                const fileInput = getEl(item.id);
+                if (fileInput.files.length > 0) {
+                    const file = fileInput.files[0];
+                    return processFileWithWorker(file, { maxWidth: 800, quality: 0.6 })
+                        .then(base64String => {
+                            const fileData = {
+                                base64: base64String,
+                                originalName: file.name,
+                                documentType: item.type,
+                                formNumber: parseInt(formNumber, 10), // Ensures formNumber is saved as a number
+                                timestamp: serverTimestamp()
+                            };
+                            return set(push(ref(documentsDb, 'all_documents')), fileData);
+                        });
+                }
+                return Promise.resolve();
+            });
+            await Promise.all(uploadPromises);
+        };
+        // ## END: CORRECTED CODE ##
+        
+        const submitData = async () => {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span>⏳ ফাইল প্রস্তুত হচ্ছে...</span>`;
+            try {
+                const formNumberStr = getEl("formNumber").value;
+                if (isNaN(parseInt(formNumberStr, 10))) { showToast("ফরম নং সঠিকভাবে লোড হয়নি।", "error"); submitBtn.disabled = false; submitBtn.innerHTML = `<span class="btn-text">শিক্ষার্থী যোগ করুন</span>`; return; }
+                const studentPhotoBase64 = await uploadStudentPhoto();
+                await uploadDocuments(formNumberStr);
+                submitBtn.innerHTML = `<span class="spinner"></span> <span>তথ্য জমা হচ্ছে...</span>`;
+                const selectedClassEl = getEl("admissionClass");
+                const studentData = {
+                    serial: parseInt(formNumberStr, 10), name: getEl("studentName").value, father: getEl("fatherName").value, joinDate: new Date().toLocaleDateString('bn-BD', { day: '2-digit', month: '2-digit', year: 'numeric' }),
+                    mother: getEl("motherName").value, dob: getEl("dob").value, nationality: getEl("nationality").value,
+                    currentAddress: { village: getEl("currentVillage").value, postOffice: getEl("currentPostOffice").value, upazila: getEl("currentUpazila").value, district: getEl("currentDistrict").value },
+                    permanentAddress: { village: getEl("permanentVillage").value, postOffice: getEl("permanentPostOffice").value, upazila: getEl("permanentUpazila").value, district: getEl("permanentDistrict").value },
+                    previousClass: getEl("previousClass").value, admissionClass: selectedClassEl.options[selectedClassEl.selectedIndex].text,
+                    studentType: document.querySelector('input[name="student_type"]:checked')?.value || "N/A",
+                    fatherOccupation: getEl("fatherOccupation").value, fatherMobile: getEl("fatherMobile").value, motherOccupation: getEl("motherOccupation").value, motherMobile: getEl("motherMobile").value, monthlyFee: getEl("monthlyFee").value || "নির্ধারণ করা হয়নি",
+                    studentPhoto: studentPhotoBase64, submissionTimestamp: serverTimestamp()
+                };
+                const classRef = ref(db, `studentsByClass/${selectedClassEl.value}`);
+                await runTransaction(classRef, (currentData) => { if (currentData === null) { return [studentData]; } let studentList = Array.isArray(currentData) ? currentData : Object.values(currentData); studentList.push(studentData); return studentList; });
+                if (studentData.fatherMobile) { const mobileRef = ref(db, `mobileData/${studentData.serial}`); await set(mobileRef, studentData.fatherMobile); }
+                showToast("✅ শিক্ষার্থী সফলভাবে যোগ করা হয়েছে!", 'success');
+                modal.close(); form.reset(); getEl('formDate').valueAsDate = new Date(); photoBoxPreview.style.backgroundImage = 'none'; photoBoxPreview.innerHTML = 'শিক্ষার্থীর <br> ছবি'; fileInputs.forEach(input => input.parentElement.classList.remove('uploaded')); permanentAddressSection.disabled = false; await setUniqueFormNumber();
+            } catch (error) { console.error("Submission Error:", error); showToast(`❌ একটি ত্রুটি ঘটেছে: ${error.message}`, 'error'); } finally { submitBtn.disabled = false; submitBtn.innerHTML = `<span class="btn-text">শিক্ষার্থী যোগ করুন</span>`; }
+        };
+
+        form.addEventListener("submit", (e) => { e.preventDefault(); if (!validateForm()) { showToast('অনুগ্রহ করে প্রয়োজনীয় সকল তথ্য পূরণ করুন।', 'error'); return; } getEl("confirmName").textContent = getEl("studentName").value; getEl("confirmFatherName").textContent = getEl("fatherName").value; getEl("confirmClass").textContent = getEl("admissionClass").options[getEl("admissionClass").selectedIndex].text; getEl("confirmFee").textContent = getEl("monthlyFee").value ? `৳${getEl("monthlyFee").value}` : "নির্ধারণ করা হয়নি"; const photoPreviewStyle = getEl('photoBoxPreview').style.backgroundImage; const confirmPhotoEl = getEl('confirmPhoto'); if (photoPreviewStyle && photoPreviewStyle !== 'none') { confirmPhotoEl.src = photoPreviewStyle.slice(5, -2); confirmPhotoEl.style.display = 'block'; } else { confirmPhotoEl.style.display = 'none'; } modal.showModal(); });
+        confirmBtn.addEventListener('click', () => { modal.close(); submitData(); });
+        cancelBtn.addEventListener('click', () => modal.close());
+        copyAddressCheckbox.addEventListener('change', (e) => { const isChecked = e.target.checked; permanentAddressSection.disabled = isChecked; ['Village', 'PostOffice', 'Upazila', 'District'].forEach(field => { const currentField = getEl(`current${field}`); const permanentField = getEl(`permanent${field}`); permanentField.value = isChecked ? currentField.value : ''; if (isChecked) { clearError(permanentField); if (!currentField.value) { showError(currentField); } } }); });
+        document.addEventListener('DOMContentLoaded', () => { getEl('formDate').valueAsDate = new Date(); setUniqueFormNumber(); });
+    </script>
+</body>
+</html>

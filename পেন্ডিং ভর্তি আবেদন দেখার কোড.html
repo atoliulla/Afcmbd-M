@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ভর্তির আবেদনকৃত শিক্ষার্থী </title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Your existing CSS styles remain unchanged */
+        :root {
+            --primary-color: #3b82f6;      /* Blue */
+            --accent-color: #ff69b4;       /* Main Theme Pink/Hot Pink */
+            --secondary-color: #1e40af;    /* Darker Blue */
+            --success-color: #10b981;      /* Green */
+            --error-color: #ef4444;        /* Red */
+            --light-bg: #f9fafb;           /* Light Gray Background */
+            --card-bg: #ffffff;            /* White Card Background */
+            --border-color: #e5e7eb;       /* Light Border */
+            --text-color: #1a202c;         /* Dark Text */
+            --light-text: #f0f4f8;         /* Light text for dark backgrounds */
+            --heading-color: #2d3748;      /* Slightly darker text for headings */
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 20px 25px rgba(0, 0, 0, 0.15);
+            --border-radius-sm: 8px;
+            --border-radius-md: 12px;
+            --transition-speed: 0.3s;
+            --font-primary: 'Plus Jakarta Sans', sans-serif;
+            --font-bengali: 'Noto Sans Bengali', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font-bengali), var(--font-primary);
+            background: linear-gradient(135deg, #f5f7fa 0%, rgba(255, 105, 180, 0.1) 100%);
+            padding: 20px;
+            font-size: 16px;
+            color: var(--text-color);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container { max-width: 1400px; width: 100%; margin: 0 auto; background-color: var(--card-bg); border-radius: var(--border-radius-md); box-shadow: var(--shadow-lg); padding: 30px; animation: fadeIn 0.5s ease-out forwards; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        .filters { display: flex; gap: 15px; align-items: flex-end; margin-bottom: 30px; padding: 20px; background-color: rgba(255, 105, 180, 0.05); border-radius: var(--border-radius-md); border: 1px solid var(--accent-color); box-shadow: var(--shadow-sm); }
+        .filters .filter-group:not(.search-box) { flex: 0 1 auto; }
+        .filters .filter-group.search-box { flex: 1 1 auto; }
+        .filter-group label { font-weight: 600; color: var(--secondary-color); margin-bottom: 8px; display: block; background: linear-gradient(145deg, #ffffff, rgba(255, 105, 180, 0.2)); padding: 4px 8px; border-radius: 6px; font-size: 0.95em; }
+        .filter-group select, .filter-group input { width: 100%; padding: 12px; border: 1px solid var(--accent-color); border-radius: 8px; font-family: var(--font-bengali), var(--font-primary); font-size: 15px; background: rgba(255, 105, 180, 0.1); transition: all var(--transition-speed) ease-in-out; color: var(--text-color); }
+        .filter-group select { width: max-content; }
+        .filter-group select:focus, .filter-group input:focus { outline: none; border-color: var(--accent-color); box-shadow: 0 0 0 3px rgba(255, 105, 180, 0.3); }
+        .search-box { position: relative; }
+        .search-box::before { content: '🔍'; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--accent-color); font-size: 18px; }
+        .search-box input { padding-left: 40px; }
+
+        .table-container { overflow-x: auto; border-radius: var(--border-radius-md); border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); background-color: var(--card-bg); }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { padding: 18px 20px; text-align: left; border-bottom: 1px solid var(--border-color); }
+        th { background: linear-gradient(135deg, var(--accent-color), var(--primary-color)); color: var(--light-text); font-weight: 600; text-transform: uppercase; font-size: 0.9em; letter-spacing: 0.5px; position: sticky; top: 0; z-index: 10; }
+        tr:last-child td { border-bottom: none; }
+        tr:nth-child(even):not(.skeleton-row) { background-color: rgba(255, 105, 180, 0.03); }
+        tr:hover:not(.skeleton-row) { background-color: rgba(255, 105, 180, 0.1); transform: translateX(5px); transition: all 0.2s ease-out; }
+
+        .action-btn { padding: 10px 18px; border: none; border-radius: var(--border-radius-sm); cursor: pointer; font-weight: 600; background-color: var(--accent-color); color: var(--light-text); transition: all var(--transition-speed) ease-in-out; font-size: 0.9em; display: inline-flex; align-items: center; gap: 5px; }
+        .action-btn:hover { background-color: #e91e63; transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+        .skeleton-row { background-color: var(--card-bg); }
+        .skeleton { background-color: #e0e0e0; border-radius: 4px; height: 18px; position: relative; overflow: hidden; animation: pulse-shimmer 1.5s infinite; opacity: 0.8; }
+        @keyframes pulse-shimmer { 0% { background-position: -200px 0; opacity: 0.6; } 50% { opacity: 1; } 100% { background-position: 200px 0; opacity: 0.6; } }
+        .skeleton::after { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent); transform: translateX(-100%); animation: shimmer-effect 1.5s infinite; }
+        @keyframes shimmer-effect { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        .skeleton.btn { width: 130px; height: 35px; border-radius: var(--border-radius-sm); }
+        .skeleton.text-lg { width: 70%; }
+        .skeleton.text-md { width: 50%; }
+
+        .modal { border: none; border-radius: 16px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2); padding: 0; max-width: 800px; background: #fdfcff; max-height: 90vh; overflow: hidden; animation: slideIn 0.3s ease-out forwards; position: relative; }
+        @keyframes slideIn { from { opacity: 0; transform: translateY(20px) scale(0.95); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        .modal::backdrop { background-color: rgba(30, 58, 138, 0.6); backdrop-filter: blur(5px); }
+        .modal-header { padding: 20px 30px; background: linear-gradient(135deg, var(--secondary-color), var(--accent-color)); color: var(--light-text); text-align: center; border-bottom: 5px solid #f59e0b; }
+        .side-close-btn { position: absolute; right: -45px; top: 50%; transform: translateY(-50%); background: linear-gradient(135deg, var(--accent-color), #c2185b); color: var(--light-text); border: 2px solid #ffffff; padding: 25px 12px; font-size: 18px; font-weight: bold; cursor: pointer; writing-mode: vertical-rl; text-orientation: mixed; border-radius: 0 10px 10px 0; transition: all var(--transition-speed) ease; z-index: 11; letter-spacing: 1.5px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); }
+        .side-close-btn:hover { right: -40px; background: linear-gradient(135deg, #ff4081, #d81b60); transform: translateY(-50%) scale(1.05); box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3); }
+        .modal-header h2 { font-family: var(--font-primary); font-weight: 700; font-size: 24px; margin: 0; display: flex; align-items: center; justify-content: center; gap: 12px; }
+        .modal-header h2::before { content: '📄'; font-size: 28px; }
+        .modal-body { padding: 25px; max-height: calc(90vh - 160px); overflow-y: auto; }
+        .modal-form-number { text-align: center; font-size: 22px; font-weight: 700; color: var(--secondary-color); padding: 12px; background-color: rgba(255, 105, 180, 0.1); border: 1px solid var(--accent-color); border-radius: 8px; margin-bottom: 25px; }
+        .modal-section { margin-bottom: 25px; }
+        .modal-section h3 { font-family: var(--font-primary); color: var(--secondary-color); font-weight: 700; margin-bottom: 20px; font-size: 20px; padding-bottom: 8px; border-bottom: 2px solid rgba(255, 105, 180, 0.3); text-align: center; grid-column: 1 / -1; }
+        .modal-grid { display: grid; grid-template-columns: 200px 1fr; gap: 20px 30px; align-items: start; }
+        .modal-grid-full { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .student-photo-container { grid-row: 2 / span 3; }
+        .image-container { text-align: center; }
+        .image-frame { display: inline-block; padding: 8px; background: linear-gradient(135deg, #ffffff, rgba(255, 105, 180, 0.2)); border: 2px solid var(--accent-color); border-radius: 12px; box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); overflow: hidden; }
+        .image-frame img { width: 150px; height: 180px; object-fit: cover; display: block; border-radius: 8px; cursor: pointer; transition: all var(--transition-speed) ease; }
+        .image-frame img:hover { transform: scale(1.05); }
+        .doc-gallery { display: flex; flex-direction: row; gap: 10px; justify-content: center; flex-wrap: nowrap; }
+        .doc-item { text-align: center; max-width: 100px; }
+        .doc-title { font-size: 12px; font-weight: 600; margin-bottom: 5px; color: var(--secondary-color); }
+        .doc-frame img { width: 80px; height: 100px; object-fit: cover; }
+        .download-link { display: block; margin-top: 5px; font-size: 12px; font-weight: 600; color: var(--primary-color); text-decoration: none; transition: color var(--transition-speed) ease; background: rgba(255, 105, 180, 0.1); padding: 5px; border-radius: 4px; }
+        .download-link:hover { color: var(--secondary-color); text-decoration: underline; }
+        .modal-body p { margin: 0; padding: 10px; border-radius: 6px; background: rgba(255, 105, 180, 0.07); border-left: 3px solid var(--accent-color); font-size: 15px; text-align: left; }
+        .modal-body p strong { color: var(--secondary-color); font-weight: 600; margin-right: 8px; }
+        .full-width { grid-column: 1 / -1; }
+        .modal-actions { padding: 15px 30px; display: flex; justify-content: space-around; gap: 15px; background-color: #f0f2f5; border-top: 1px solid var(--border-color); }
+        .modal-actions button { padding: 12px 25px; border-radius: var(--border-radius-sm); border: none; font-weight: 600; cursor: pointer; transition: all var(--transition-speed) ease-in-out; font-size: 0.95em; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); flex: 1; max-width: 200px; }
+        #approveBtn { background: linear-gradient(135deg, var(--success-color), #065f46); color: var(--light-text); }
+        #approveBtn:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); }
+        #rejectBtn { background: linear-gradient(135deg, var(--error-color), #b91c1c); color: var(--light-text); }
+        #rejectBtn:hover { transform: translateY(-2px); box-shadow: 0 4px 15px rgba(239, 68, 68, 0.4); }
+        .image-viewer { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.9); z-index: 10000; justify-content: center; align-items: center; }
+        .image-viewer img { max-width: 90%; max-height: 90%; border-radius: 10px; border: 3px solid var(--accent-color); }
+        .image-viewer .close-viewer { position: absolute; top: 20px; right: 20px; background: var(--accent-color); color: var(--light-text); border: none; border-radius: 50%; width: 40px; height: 40px; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .docs-container { text-align: center; padding: 15px; border: 1px dashed var(--border-color); border-radius: var(--border-radius-sm); min-height: 100px; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .docs-container img { max-width: 100%; height: auto; border-radius: var(--border-radius-sm); margin-top: 10px; border: 2px solid var(--accent-color); box-shadow: var(--shadow-sm); max-height: 200px; object-fit: contain; }
+        .grid-col-span-2 { grid-column: span 1; }
+        @media (min-width: 768px) { .grid-col-span-2 { grid-column: span 2; } }
+        .toast { position: fixed; top: 25px; right: 25px; padding: 15px 25px; border-radius: var(--border-radius-sm); color: var(--light-text); font-weight: 500; z-index: 9999; opacity: 0; transform: translateY(-25px); transition: all 0.4s ease-out; box-shadow: var(--shadow-md); display: flex; align-items: center; gap: 10px; }
+        .toast.show { opacity: 1; transform: translateY(0); }
+        .toast.error { background-color: var(--error-color); }
+        .toast.success { background-color: var(--success-color); }
+        .toast .icon { font-size: 1.2em; }
+        @media (max-width: 768px) {
+            body { padding: 10px; font-size: 14px; } .container { padding: 15px; border-radius: 8px; } .filters { gap: 10px; padding: 15px; } .filter-group label { font-size: 0.9em; padding: 3px 6px; } th, td { padding: 10px 12px; font-size: 14px; } .modal { max-width: 100vw; max-height: 100vh; border-radius: 0; } .modal-header h2 { font-size: 20px; } .modal-grid { grid-template-columns: 1fr; gap: 10px; } .student-photo-container { grid-row: auto; } .image-frame img { width: 120px; height: 150px; } .modal-actions { flex-direction: row; justify-content: space-between; padding: 10px; gap: 10px; } .modal-actions button { flex: 1; padding: 10px; font-size: 0.9em; max-width: none; } .doc-gallery { flex-wrap: wrap; justify-content: space-around; } .doc-item { max-width: 80px; margin-bottom: 10px; } .doc-frame img { width: 60px; height: 80px; } .download-link { font-size: 10px; padding: 3px; } .side-close-btn { right: -40px; padding: 20px 10px; font-size: 16px; border-radius: 0 8px 8px 0; border: 2px solid #ffffff; background: linear-gradient(135deg, var(--accent-color), #c2185b); } .side-close-btn:hover { right: -35px; background: linear-gradient(135deg, #ff4081, #d81b60); transform: translateY(-50%) scale(1.05); } .modal-body { padding: 15px; } .modal-section h3 { font-size: 18px; } .modal-body p { font-size: 13px; }
+        }
+        @media (max-width: 480px) {
+            .modal-actions { flex-direction: column; } .modal-actions button { width: 100%; } .side-close-btn { top: 15px; right: 15px; transform: none; writing-mode: horizontal-tb; border-radius: 50%; width: 45px; height: 45px; padding: 0; font-size: 20px; line-height: 45px; text-align: center; border: 2px solid #ffffff; background: linear-gradient(135deg, var(--accent-color), #c2185b); box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); } .side-close-btn::after { content: '×'; } .side-close-btn { color: transparent; } .side-close-btn:hover { right: 15px; background: linear-gradient(135deg, #ff4081, #d81b60); transform: scale(1.1); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section class="filters">
+            <div class="filter-group">
+                <label for="classFilter">শ্রেণি:</label>
+                <select id="classFilter">
+                    <option value="">সকল শ্রেণি</option>
+                    <option value="প্রি-প্লে">প্রি-প্লে</option><option value="প্লে">প্লে</option><option value="নার্সারি">নার্সারি</option>
+                    <option value="প্রথম শ্রেণী">প্রথম শ্রেণী</option><option value="দ্বিতীয় শ্রেণী">দ্বিতীয় শ্রেণী</option><option value="তৃতীয় শ্রেণী">তৃতীয় শ্রেণী</option>
+                    <option value="চতুর্থ শ্রেণী">চতুর্থ শ্রেণী</option><option value="পঞ্চম শ্রেণী">পঞ্চম শ্রেণী</option><option value="ষষ্ঠ শ্রেণী">ষষ্ঠ শ্রেণী</option>
+                    <option value="সপ্তম শ্রেণী">সপ্তম শ্রেণী</option><option value="অষ্টম শ্রেণী">অষ্টম শ্রেণী</option><option value="নবম শ্রেণী">নবম শ্রেণী</option>
+                    <option value="দশম শ্রেণী">দশম শ্রেণী</option><option value="নূরানী বিভাগ">নূরানী বিভাগ</option><option value="নাজেরা বিভাগ">নাজেরা বিভাগ</option><option value="হিফজ বিভাগ">হিফজ বিভাগ</option>
+                </select>
+            </div>
+            <div class="filter-group search-box">
+                <label for="searchFilter">খুঁজুন:</label>
+                <input type="text" id="searchFilter" placeholder="ফরম নং, মোবাইল বা নাম">
+            </div>
+        </section>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ফরম নং</th>
+                        <th>শিক্ষার্থীর নাম</th>
+                        <th>শ্রেণি</th>
+                        <th>অ্যাকশন</th>
+                    </tr>
+                </thead>
+                <tbody id="tableBody">
+                    <tr class="skeleton-row"><td><div class="skeleton text-md"></div></td><td><div class="skeleton text-lg"></div></td><td><div class="skeleton text-md"></div></td><td><div class="skeleton btn"></div></td></tr>
+                    <tr class="skeleton-row"><td><div class="skeleton text-md"></div></td><td><div class="skeleton text-lg"></div></td><td><div class="skeleton text-md"></div></td><td><div class="skeleton btn"></div></td></tr>
+                    <tr class="skeleton-row"><td><div class="skeleton text-md"></div></td><td><div class="skeleton text-lg"></div></td><td><div class="skeleton text-md"></div></td><td><div class="skeleton btn"></div></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <dialog id="detailsModal" class="modal">
+        <header class="modal-header"><h2>আবেদনের বিস্তারিত</h2></header>
+        <button class="side-close-btn" id="sideCloseBtn">বন্ধ করুন</button>
+        <div class="modal-body" id="modalContent"></div>
+        <footer class="modal-actions" id="modalActions"></footer>
+    </dialog>
+
+    <div class="image-viewer" id="imageViewer">
+        <img id="viewerImage" src="" alt="বড় ছবি">
+        <button class="close-viewer" id="closeViewer">×</button>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, onValue, update, get, set, remove, query, orderByChild, equalTo } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        const FIREBASE_CONFIGS = {
+            main: { apiKey: "AIzaSyAhrAlpME1n61fnA9y1Tmui4AUcmyi4oTY", authDomain: "sekendpoject-82176.firebaseapp.com", databaseURL: "https://sekendpoject-82176-default-rtdb.firebaseio.com", projectId: "sekendpoject-82176", storageBucket: "sekendpoject-82176.appspot.com", messagingSenderId: "576160441569", appId: "1:576160441569:web:4a6672566b7b7d6a3183a0", measurementId: "G-FLDXV9R6DW" },
+            documents: { apiKey: "AIzaSyDfnAGMUeTKBOU0ZVgm34q7M_8eGHM5HaY", authDomain: "students-nid.firebaseapp.com", projectId: "students-nid", databaseURL: "https://students-nid-default-rtdb.firebaseio.com", storageBucket: "students-nid.appspot.com", messagingSenderId: "583467279664", appId: "1:583467279664:web:a3feeabe45f53c6ddd94f5", measurementId: "G-KK3SS0JB6Y" }
+        };
+
+        const mainApp = initializeApp(FIREBASE_CONFIGS.main);
+        const documentsApp = initializeApp(FIREBASE_CONFIGS.documents, "documentsApp");
+        const db = getDatabase(mainApp);
+        const documentsDb = getDatabase(documentsApp);
+
+        const getEl = id => document.getElementById(id);
+
+        const tableBody = getEl('tableBody');
+        const classFilter = getEl('classFilter');
+        const searchFilter = getEl('searchFilter');
+        const detailsModal = getEl('detailsModal');
+        const modalContent = getEl('modalContent');
+        const modalActions = getEl('modalActions');
+        const imageViewer = getEl('imageViewer');
+        const viewerImage = getEl('viewerImage');
+        const closeViewer = getEl('closeViewer');
+        const sideCloseBtn = getEl('sideCloseBtn');
+
+        let allPendingApplications = {};
+        let allDocsCache = {}; // This will now be updated in real-time
+        let modalScrollPosition = 0;
+
+        const showToast = (message, type = 'success') => {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const iconHtml = type === 'success' ? '<span class="icon">✔️</span>' : '<span class="icon">❌</span>';
+            toast.innerHTML = `${iconHtml} ${message}`;
+            document.body.appendChild(toast);
+            setTimeout(() => { toast.classList.add('show'); }, 50);
+            setTimeout(() => { toast.classList.remove('show'); toast.addEventListener('transitionend', () => toast.remove(), { once: true }); }, 3000);
+        };
+
+        const approveApplication = async (key, app) => {
+            if (!confirm(`আপনি কি "${app.studentName}"-এর আবেদনটি গ্রহণ করতে নিশ্চিত?`)) return;
+            const className = app.admissionClass.name;
+            const classRef = ref(db, `studentsByClass/${className}`);
+            try {
+                const snapshot = await get(classRef);
+                let studentsArray = snapshot.exists() ? snapshot.val() : [];
+                if (!Array.isArray(studentsArray)) studentsArray = [];
+                if(studentsArray.some(student => student.serial === app.formNumber)){
+                    showToast(`সিরিয়াল নং ${app.formNumber} ইতিমধ্যে ব্যবহৃত হয়েছে।`, 'error'); 
+                    return;
+                }
+                studentsArray.push({ serial: app.formNumber, name: app.studentName, father: app.fatherName, joinDate: new Date().toLocaleDateString('bn-BD') });
+                await set(classRef, studentsArray);
+                await update(ref(db, `admissionApplications/${key}`), { status: 'approved' });
+                showToast("আবেদনটি সফলভাবে গ্রহণ করা হয়েছে।", 'success');
+                detailsModal.close();
+            } catch (error) {
+                console.error("Failed to approve application:", error);
+                showToast(`আবেদন গ্রহণ করতে সমস্যা হয়েছে।`, 'error');
+            }
+        };
+        
+        const rejectApplication = async (key, app) => {
+            if (!confirm(`আপনি কি "${app.studentName}"-এর আবেদনটি স্থায়ীভাবে ডিলিট করতে নিশ্চিত?`)) return;
+            try {
+                await remove(ref(db, `admissionApplications/${key}`));
+                showToast("আবেদনটি সফলভাবে ডিলিট করা হয়েছে।", 'success');
+                detailsModal.close();
+            } catch (error) {
+                console.error("Failed to delete application:", error);
+                showToast(`আবেদন ডিলিট করতে সমস্যা হয়েছে।`, 'error');
+            }
+        };
+
+        // ## START: CORRECTED CODE ##
+        // This function now sets up a real-time listener for documents.
+        const listenForDocuments = () => {
+            const documentsRef = ref(documentsDb, 'all_documents');
+            onValue(documentsRef, (snapshot) => {
+                if (snapshot.exists()) {
+                    allDocsCache = snapshot.val();
+                } else {
+                    allDocsCache = {};
+                }
+                // Optional: If the table is already rendered, you might want to refresh it
+                // in case a document detail was missing and now it's available.
+                // However, the current logic re-checks on every click, which is also fine.
+                console.log("Documents cache updated in real-time.");
+            }, (error) => {
+                console.error("Error listening for document updates:", error);
+                showToast("ডকুমেন্ট তালিকা রিয়েল-টাইমে সিঙ্ক করতে সমস্যা হয়েছে।", 'error');
+            });
+        };
+        // ## END: CORRECTED CODE ##
+
+        const displayApplications = (applications) => {
+            tableBody.innerHTML = '';
+            const sortedApps = Object.entries(applications).sort(([, a], [, b]) => (b.submissionTimestamp || 0) - (a.submissionTimestamp || 0));
+
+            if (sortedApps.length === 0) {
+                 tableBody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding: 40px; color: #6b7280;">কোনো অপেক্ষমাণ আবেদন পাওয়া যায়নি।</td></tr>';
+                 return;
+            }
+            
+            sortedApps.forEach(([key, app]) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${app.formNumber || 'N/A'}</td>
+                    <td>${app.studentName || 'N/A'}</td>
+                    <td>${app.admissionClass?.name || 'N/A'}</td>
+                    <td><button class="action-btn" data-key="${key}"><span class="icon">🔍</span> বিস্তারিত দেখুন</button></td>
+                `;
+                tableBody.appendChild(row);
+            });
+
+            tableBody.querySelectorAll('.action-btn').forEach(button => {
+                button.addEventListener('click', () => {
+                    const key = button.getAttribute('data-key');
+                    showApplicationDetails(allPendingApplications[key], key);
+                });
+            });
+        };
+
+        const showApplicationDetails = (app, key) => {
+            const findDocByType = (formNum, docType) => {
+                if (!allDocsCache) return null;
+                // Using '==' for loose equality is fine here since we now ensure numbers are stored,
+                // but strict equality '===' would be even better if we guarantee types everywhere.
+                return Object.values(allDocsCache).find(doc => 
+                    doc.formNumber == formNum && doc.documentType === docType
+                );
+            };
+
+            const studentDoc = findDocByType(app.formNumber, 'student_birth_certificate');
+            const fatherDoc = findDocByType(app.formNumber, 'father_nid');
+            const motherDoc = findDocByType(app.formNumber, 'mother_nid');
+            
+            const submissionDate = app.submissionTimestamp ? new Date(app.submissionTimestamp).toLocaleDateString('bn-BD', { day: '2-digit', month: 'long', year: 'numeric', hour: 'numeric', minute: '2-digit', hour12: true }) : 'N/A';
+            const currentAddress = app.currentAddress ? `গ্রাম: ${app.currentAddress.village}, ডাকঘর: ${app.currentAddress.postOffice}, উপজেলা: ${app.currentAddress.upazila}, জেলা: ${app.currentAddress.district}` : 'N/A';
+            const permanentAddress = app.permanentAddress ? `গ্রাম: ${app.permanentAddress.village}, ডাকঘর: ${app.permanentAddress.postOffice}, উপজেলা: ${app.permanentAddress.upazila}, জেলা: ${app.permanentAddress.district}` : 'N/A';
+
+            modalContent.innerHTML = `
+                <div class="modal-form-number">ফরম নং: ${app.formNumber || 'N/A'}</div>
+                <div class="modal-section"><div class="modal-grid"><h3>ব্যক্তিগত তথ্য</h3><div class="student-photo-container">${app.studentPhoto ? `<div class="image-container"><div class="image-frame"><img src="${app.studentPhoto}" alt="শিক্ষার্থীর ছবি" class="clickable-image"></div></div>` : '<p>ছবি নেই</p>'}</div><p><strong>নাম:</strong> ${app.studentName || 'N/A'}</p><p><strong>জন্ম তারিখ:</strong> ${app.dob || 'N/A'}</p><p><strong>জাতীয়তা:</strong> ${app.nationality || 'N/A'}</p></div></div>
+                <div class="modal-section"><div class="modal-grid-full"><h3>পারিবারিক তথ্য</h3><p><strong>পিতার নাম:</strong> ${app.fatherName || 'N/A'}</p><p><strong>পিতার পেশা:</strong> ${app.fatherOccupation || 'N/A'}</p><p><strong>মাতার নাম:</strong> ${app.motherName || 'N/A'}</p><p><strong>মাতার পেশা:</strong> ${app.motherOccupation || 'N/A'}</p></div></div>
+                <div class="modal-section"><div class="modal-grid-full"><h3>একাডেমিক তথ্য</h3><p><strong>পূর্বের শ্রেণি:</strong> ${app.previousClass || 'N/A'}</p><p><strong>ভর্তিচ্ছু শ্রেণি:</strong> ${app.admissionClass?.name || 'N/A'}</p><p><strong>শিক্ষার্থীর ধরণ:</strong> ${app.studentType === 'resident' ? 'আবাসিক' : 'অনাবাসিক'}</p><p><strong>মাসিক বেতন:</strong> ${app.monthlyFee || 'নির্ধারণ করা হয়নি'}</p></div></div>
+                <div class="modal-section"><div class="modal-grid-full"><h3>যোগাযোগের তথ্য</h3><p><strong>পিতার মোবাইল:</strong> ${app.fatherMobile || 'N/A'}</p><p><strong>মাতার মোবাইল:</strong> ${app.motherMobile || 'N/A'}</p></div><p class="full-width" style="margin-top: 15px;"><strong>বর্তমান ঠিকানা:</strong> ${currentAddress}</p><p class="full-width" style="margin-top: 10px;"><strong>স্থায়ী ঠিকানা:</strong> ${permanentAddress}</p><p class="full-width" style="margin-top: 10px;"><strong>আবেদনের তারিখ:</strong> ${submissionDate}</p></div>
+                <div class="modal-section"><h3>ডকুমেন্টস</h3><div class="doc-gallery">
+                    ${studentDoc ? `<div class="doc-item"><p class="doc-title">জন্ম নিবন্ধন</p><div class="image-frame doc-frame"><img src="${studentDoc.base64}" alt="জন্ম নিবন্ধন" class="clickable-image"></div><a href="${studentDoc.base64}" download="${studentDoc.originalName}" class="download-link">ডাউনলোড</a></div>` : '<p>জন্ম নিবন্ধন নেই</p>'}
+                    ${fatherDoc ? `<div class="doc-item"><p class="doc-title">পিতার NID</p><div class="image-frame doc-frame"><img src="${fatherDoc.base64}" alt="পিতার NID" class="clickable-image"></div><a href="${fatherDoc.base64}" download="${fatherDoc.originalName}" class="download-link">ডাউনলোড</a></div>` : '<p>পিতার NID নেই</p>'}
+                    ${motherDoc ? `<div class="doc-item"><p class="doc-title">মাতার NID</p><div class="image-frame doc-frame"><img src="${motherDoc.base64}" alt="মাতার NID" class="clickable-image"></div><a href="${motherDoc.base64}" download="${motherDoc.originalName}" class="download-link">ডাউনলোড</a></div>` : '<p>মাতার NID নেই</p>'}
+                </div></div>`;
+            
+            modalActions.innerHTML = `<button id="approveBtn"><span class="icon">✔️</span> আবেদন গ্রহণ</button><button id="rejectBtn"><span class="icon">🗑️</span> আবেদন বাতিল</button>`;
+            getEl('approveBtn').onclick = () => approveApplication(key, app);
+            getEl('rejectBtn').onclick = () => rejectApplication(key, app);
+            sideCloseBtn.onclick = () => detailsModal.close();
+            
+            document.querySelectorAll('.clickable-image').forEach(img => {
+                img.addEventListener('click', () => {
+                    modalScrollPosition = detailsModal.querySelector('.modal-body').scrollTop;
+                    viewerImage.src = img.src;
+                    detailsModal.close();
+                    imageViewer.style.display = 'flex';
+                });
+            });
+            detailsModal.showModal();
+            detailsModal.querySelector('.modal-body').scrollTop = 0;
+        };
+        
+        const filterAndDisplay = () => {
+            const classValue = classFilter.value;
+            const searchValue = searchFilter.value.trim().toLowerCase();
+            const filteredApplications = Object.fromEntries(
+                Object.entries(allPendingApplications).filter(([_, app]) => {
+                    const matchesClass = !classValue || app.admissionClass?.name === classValue;
+                    const matchesSearch = !searchValue || (app.formNumber || '').toString().includes(searchValue) || (app.studentName || '').toLowerCase().includes(searchValue) || (app.fatherMobile || '').includes(searchValue);
+                    return matchesClass && matchesSearch;
+                })
+            );
+            displayApplications(filteredApplications);
+        };
+
+        const applicationsRef = query(ref(db, 'admissionApplications'), orderByChild('status'), equalTo('pending'));
+        onValue(applicationsRef, (snapshot) => {
+            allPendingApplications = {};
+            if (snapshot.exists()) {
+                snapshot.forEach(childSnapshot => { allPendingApplications[childSnapshot.key] = childSnapshot.val(); });
+            }
+            filterAndDisplay();
+        }, (error) => {
+            console.error('Error fetching applications from Firebase:', error);
+            showToast('আবেদন লোড করতে সমস্যা হয়েছে।', 'error');
+            tableBody.innerHTML = '<tr><td colspan="4" style="text-align:center; color: var(--error-color);">ডেটাবেজ থেকে তথ্য আনা সম্ভব হয়নি।</td></tr>';
+        });
+
+        classFilter.addEventListener('input', filterAndDisplay);
+        searchFilter.addEventListener('input', filterAndDisplay);
+        
+        closeViewer.addEventListener('click', () => {
+            imageViewer.style.display = 'none';
+            detailsModal.showModal();
+            detailsModal.querySelector('.modal-body').scrollTop = modalScrollPosition;
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // ## START: CORRECTED CODE ##
+            // Start listening for document changes as soon as the DOM is ready.
+            listenForDocuments();
+            // ## END: CORRECTED CODE ##
+        });
+    </script>
+</body>
+</html>
